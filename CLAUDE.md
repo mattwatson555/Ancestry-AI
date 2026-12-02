@@ -14,7 +14,7 @@ The project started in a claude.ai chat on 2026-12-02, which used Matt's Ancestr
 
 ```
 CLAUDE.md                  this brief
-data/ancestors.json        direct ancestors (54 people), Ahnentafel-numbered: the dataset
+data/ancestors.json        direct ancestors (94 people), Ahnentafel-numbered: the dataset
 data/relatives.json        aunts, uncles, cousins and siblings from the record book
 docs/research-notes.md     detailed findings, sources, conflicts and the research log. Read this first.
 site/template.html         page source: design, styles and chart code (edit this, not index.html)
@@ -61,24 +61,28 @@ The page is also published as a Claude artifact: https://claude.ai/artifact/VKjg
 5. **Accounts.** Never enter Matt's passwords. Ancestry and FamilySearch need him to sign in himself. Don't bypass CAPTCHAs; MyHeritage shows one.
 6. **Fetching sites.** Plain fetches of Find a Grave, Ancestry and MyHeritage were blocked in the first session. Find a Grave worked through a real browser session (a same-origin `fetch()` of `/memorial/search?...` and `/memorial/<id>`). Web search snippets of Ancestry's public record pages were also useful.
 
-## Where each branch stands (as of 2026-12-02)
+## Where each branch stands (as of 2026-12-02, second session)
+
+See section 9 of `docs/research-notes.md` for details and sources.
 
 | Branch | Status | Furthest back |
 |---|---|---|
-| Noyes (Earl → John William → Strange W.) | Book and records agree | Strange W. Noyes (1840–1911) |
-| Browne and Swanton | Agree on names; dates conflict | Stephen W. Browne (born Ireland, ~1859) |
-| Dunbar, Close, Hoobler, Harlan, Tarleton | Book only | Julia Ann Tarleton (born 1797) |
-| Williams and Richardson | Book only | Darius Williams; Royal Olin Richardson |
-| Wright and Tuton; Carlson | Book only | Robert Adolphus Wright (born 1829, Mississippi) |
-| Gauthier and DesJardins | Book only | Julius Gauthier (born ~1867, French Canada) |
+| Noyes | Book and graves agree; parents from trees | Israel Noyes (1775–1826) and Elizabeth Prince (leads) |
+| Browne and Swanton | Graves agree; dates conflict | Stephen William Browne (lead); Patience Swanton (d. 1901, NE); William Hutchinson Swanton (b. ~1820, Ireland) |
+| Dunbar and Close | Book and graves agree | Nicholas Dunbar (1771–1856); Michael Close (d. 1812) and Hannah Tschumi |
+| Hoobler, Harlan, Tarleton | Book and graves agree | William Hoobler (b. 1790, Berks Co., PA); James Tarlton (lead) |
+| Williams and Richardson | Book and graves agree | Lt. Seth Williams (1746–1818, Revolutionary War); Nathaniel Williams (lead) |
+| Wright, Tuton, Carlton | Book plus members' trees | Thomas Wright and Elizabeth McGehee (~1740, leads) |
+| Gauthier and DesJardins | Book and graves agree | Jules Gauthier (b. 1868, Saint-Jérôme, QC) |
 | Watson (paternal) | Ancestry and records only | John Watson (1884–1954) and Lizzie Russell, Ontario |
-| **Clayton** | **Open question**: possible link to Gen. Henry DeLamar Clayton | Henry D Clayton + Majorie L Lekerd |
+| **Clayton** | **Identified** (trees + graves); General link unproven | Thomas N Clayton Sr. (1858–1941) and Nora Jennings; Dr. Leonidas Jennings |
+| Icard | Members' trees | John Icard (1847–1930) (lead) |
 | Jones (Grandma Roz) | Unknown | Ask family |
 
 ## Backlog, in priority order
 
 ### Research
-1. **Settle the Clayton question** (see section 6 of `docs/research-notes.md`). Prove or rule out that Matt's Henry D Clayton = Henry Delmar Clayton (6 Oct 1898, Barbour County, AL – 27 Sep 1960, Huntersville, NC), and find his parents. The best records are his 1960 NC death certificate, the 1940 census (Henry D, Marjorie and Mary), the 1900 Barbour County census, and Mary D Clayton's marriage to William C Watson (~1944). Also check whether "Lekerd" is a mistranscription.
+1. **Clayton:** Henry D = Henry Delamar Clayton (1898–1960), son of Thomas N Clayton Sr. and Nora Jennings; "Lekerd" = Icard (section 9.1 of the notes). Next: back this with a record (1940 census, Henry's 1960 NC death certificate), then find Thomas N Clayton's parents (1860/1870 Barbour Co. census, his 1941 AL death certificate) to test the cousin link to the General.
 2. **Resolve the conflict table** in `docs/research-notes.md`: Charlotte Browne's birth year, Stephen Browne W. vs. L. (and a possible duplicate generation), Anna Swanton's birth year, Jesse Lee Wright 1907 vs. 1908, Charles Nelson Dunbar's death year (1984?), and Arthur W vs. William Arthur Watson.
 3. **Watson in Ontario:** find John and Lizzie Watson with baby William in the 1921 Census of Canada; find William C Watson's US Army WWII records (he was a captain); find his immigration or naturalization record.
 4. **Gauthier and DesJardins:** search the Drouin Collection (Quebec Catholic records) for their ~1897 marriage and baptisms.
