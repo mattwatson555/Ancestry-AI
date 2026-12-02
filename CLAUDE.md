@@ -17,7 +17,9 @@ CLAUDE.md                  this brief
 data/ancestors.json        direct ancestors (54 people), Ahnentafel-numbered: the dataset
 data/relatives.json        aunts, uncles, cousins and siblings from the record book
 docs/research-notes.md     detailed findings, sources, conflicts and the research log. Read this first.
-site/index.html            current interactive pedigree page (self-contained HTML)
+site/template.html         page source: design, styles and chart code (edit this, not index.html)
+site/index.html            generated page: template + inlined dataset (self-contained HTML)
+scripts/build_site.py      rebuilds site/index.html from the dataset (--check verifies it's current)
 sources/record-book/       13 photos of Nancy N. Watson's "Our Family Tree" book (begun June 11, 2000)
 sources/ancestry-screenshots/  5 screenshots of Matt's Ancestry app tree (the state before this research)
 ```
@@ -40,7 +42,14 @@ The page is also published as a Claude artifact: https://claude.ai/artifact/VKjg
   - `ancestry_or_public_records_only`
   - `unconfirmed_lead`: plausible, not proven. Never show it as fact.
 - `needs_check: true` means the sources disagree. See the conflict table in `docs/research-notes.md`.
-- `facts` is a list of display strings and `note` is the reasoning. **Engineering task 1 (below) is to normalize this** into structured fields: given/middle/surname, birth and death dates and places as separate fields, and a `sources[]` list with citations.
+- Structured fields (schema version 2; see `conventions` in the file):
+  - `name`: `full` (display), `given`, `middle`, `surname` (birth surname), plus `nickname`, `married_surname`, `prefix`, `suffix`, `given_alternatives`, `also_recorded_as[]` and `note` where they apply.
+  - `birth`, `death`, `burial` and `marriages[]` are events with `date` (partial ISO: `YYYY`, `YYYY-MM` or `YYYY-MM-DD`), `qualifier` (`about`, `estimated`, `uncertain`), `date_text` for dates that can't be written as ISO, `place`, `note` and `sources` (ids). A marriage also has `spouse_ahnentafel`.
+  - When sources disagree, the event keeps one version and lists the others in `alternatives[]`, each with its own sources. Neither is picked as correct.
+  - `sources[]` holds citations (`source` id, `citation`, and `page`, `url` or `image` where known). Ids refer to the top-level `source_catalog`.
+  - Leads stay leads: Henry D Clayton's best public match is under `candidate_match`, and the unnamed son of the General lists `candidates`. Neither is copied into birth or death.
+  - `display.summary` and `display.facts` are the card subtitle and the detail-panel bullets, and `note` is the reasoning. They're shown on the page verbatim. `display.chart_anchor` is the id a branch chip jumps to.
+- **Editing the tree:** change `data/ancestors.json`, then run `python3 scripts/build_site.py` and commit both files. Keep the structured fields and the display text in step.
 - `open_slots` lists ancestor positions with no name yet.
 
 ## Rules for working on this project
@@ -76,7 +85,7 @@ The page is also published as a Claude artifact: https://claude.ai/artifact/VKjg
 5. **Extend the blank parents:** Strange W. Noyes and Relda Courtney; Christine Carlson; George Taylor Dunbar's parents; Darius Williams; Royal Olin Richardson and Susan Carey.
 
 ### Engineering
-1. **Make the dataset the source of truth.** The tree is currently hard-coded inside `site/index.html` (`const tree = P(...)`). Normalize `data/ancestors.json` (structured names, dates, places and sources) and have the page build from it, either with a small build script that inlines the JSON or by fetching it.
+1. ~~**Make the dataset the source of truth.**~~ Done: `data/ancestors.json` is normalized and `scripts/build_site.py` inlines it into the page.
 2. **Add a validation script:** flag a parent born less than ~14 years before the child, a death before birth, a missing source, or an `unconfirmed_lead` shown without its label.
 3. **Export GEDCOM 5.5.1** from the dataset so Matt can import it into Ancestry or compare it with his tree. Include sources and notes, and leave out leads unless a flag is set.
 4. **Generate an "Ancestry change list"**: a checklist of the edits Matt should make in the app (renames, added parents, corrected dates), produced from the differences between the dataset and his tree.
