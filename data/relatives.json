@@ -1,0 +1,21 @@
+{
+  "about": "Collateral relatives of Matthew Allen Watson (not direct ancestors), from Nancy N. Watson's record book. Living relatives are recorded by name and relationship only.",
+  "source": "\"Our Family Tree\" record book compiled by Nancy N. Watson, begun June 11, 2000 (see sources/record-book/)",
+  "events": [
+    {
+      "type": "marriage",
+      "people": ["William Arthur Watson II", "Nancy Ann Noyes"],
+      "date": "1995-09-02",
+      "place": "St. Stephen's Catholic Community, Winter Springs, Florida",
+      "officiant": "Father John Bluett"
+    }
+  ],
+  "relatives": [
+    {"name": "Brian Andrew Watson", "relationship_to_matthew": "brother", "notes": "Born 1999 in Somerville, New Jersey"},
+    {"name": "Amy Elizabeth Watson", "relationship_to_matthew": "aunt (father's sister)", "spouse": "Brendan Grapo", "children": ["Ethan Armstrong Grapo"]},
+    {"name": "Gary Stephen Noyes", "relationship_to_matthew": "uncle (mother's brother)", "notes": "Born 1968", "spouse": "Caroline Elizabeth (Timko) Noyes", "children": ["Grant Michael Noyes", "Michael Earl Noyes"]},
+    {"name": "\"Libby\" Watson Valentine", "relationship_to_matthew": "great-aunt (sister of grandfather William Arthur Watson)", "spouse": "James Valentine", "children": ["James Valentine", "Robert Valentine", "Michelle (Valentine) Mercer"]},
+    {"name": "Patricia \"Pat\" (Jones) Brown", "relationship_to_matthew": "great-aunt (sister of grandmother Roz Allen Jones)", "spouse": "Don Brown"},
+    {"name": "Elizabeth \"Beth\" (Jones) Sprague", "relationship_to_matthew": "great-aunt (sister of grandmother Roz Allen Jones)", "spouse": "Steve Sprague", "children": ["Steve Sprague", "Kevin Sprague"]}
+  ]
+}

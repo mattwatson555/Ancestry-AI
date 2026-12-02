@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watson Family Tree</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,650&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, careful, archival — Nancy's family record book, carried forward.
+   IDEA: the bracketed pedigree chart printed in that book, extended and annotated.
+   PICTURE: the full pedigree, Matthew on the left to the 1790s on the right, sources colour-coded.
+   COLOUR and TYPE: the book's own evergreen and walnut brown on white; Newsreader + Source Sans 3.
+   LAYOUT: green title band, chart (swipe on phone) with sticky detail card, findings, family list, next steps, sources. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1613);--ink:light-dark(#1b2420,#e6eee9);--mute:light-dark(#5b6a63,#9fb0a7);
+--field:light-dark(#23513f,#163628);--fieldink:#f2f7f4;--line:light-dark(#b9c8bf,#3a4c43);
+--card:light-dark(#ffffff,#16201b);--sage:light-dark(#e6f0ea,#1c2e25);--green:light-dark(#1f7a4d,#5cc28c);
+--brown:light-dark(#5a3a2c,#d9b8a6);--brownbg:light-dark(#f4ece7,#2a201b);
+--coral:light-dark(#c8462a,#ff8a6b);--amber:light-dark(#8a5f00,#e2b445);--amberbg:light-dark(#fff6dc,#2e2610)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:650;line-height:1.08;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--field);color:var(--fieldink);padding-bottom:28px}
+header h1{font-size:clamp(32px,5vw,50px);max-width:22ch}
+header p{max-width:64ch;margin:14px 0 0;font-size:17px;opacity:.92}
+.stats{display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:22px}
+.stat b{display:block;font:650 32px/1 Newsreader,Georgia,serif}
+.stat span{font-size:14px;opacity:.85}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:0 0 12px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:1.5px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+button{font:inherit;cursor:pointer}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
+.chip:focus-visible,.card:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.chart{padding:8px 4px 18px;width:max-content}
+.hint{font-size:14px;color:var(--mute);margin:-4px 0 8px}
+.node{display:flex;align-items:center}
+.parents{display:flex;flex-direction:column;justify-content:center;margin-left:18px}
+.parents>.node{position:relative;padding:4px 0 4px 20px}
+.parents>.node::before{content:"";position:absolute;left:0;top:50%;width:20px;border-top:1.5px solid var(--line)}
+.parents>.node:first-child::after{content:"";position:absolute;left:0;top:50%;bottom:0;border-left:1.5px solid var(--line)}
+.parents>.node:last-child::after{content:"";position:absolute;left:0;top:0;bottom:50%;border-left:1.5px solid var(--line)}
+.card{position:relative;width:184px;text-align:left;padding:9px 11px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.has>.card::after{content:"";position:absolute;right:-19.5px;top:50%;width:18px;border-top:1.5px solid var(--line)}
+.card .n{display:block;font-weight:700;font-size:15px;line-height:1.2}
+.card .y{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.card .t{display:inline-block;margin-top:5px;font-size:13px;font-weight:700}
+.card .x{display:inline-block;margin:5px 0 0 8px;font-size:13px;font-weight:700;color:var(--coral)}
+.card.book{background:var(--brownbg);border-color:var(--brown)}.card.book .t{color:var(--brown)}
+.card.confirmed{background:var(--sage);border-color:var(--green);border-width:2px}.card.confirmed .t{color:var(--green)}
+.card.records .t{color:var(--mute)}
+.card.lead{background:var(--amberbg);border:1.5px dashed var(--amber)}.card.lead .t{color:var(--amber)}
+.card.unknown{border-style:dashed;color:var(--mute);background:transparent}
+.card.sel{box-shadow:0 0 0 3px var(--coral)}
+@media (prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-2px)}}
+.detail{margin-top:8px;border-radius:14px;background:var(--sage);padding:18px 20px;min-height:96px;position:sticky;bottom:8px;z-index:2;max-height:46vh;overflow:auto;box-shadow:0 6px 24px rgb(0 0 0/.16);border:1.5px solid var(--green)}
+.detail[hidden]{display:none}.detail .close{float:right;min-height:44px;padding:0 14px;margin:-6px -8px 0 8px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
+.detail h3{font-size:24px}.detail .who{font-size:14px;color:var(--mute);margin:4px 0 0}
+.detail ul{margin:10px 0 0;padding-left:20px}.detail li{margin:3px 0}
+.detail p{margin:10px 0 0;max-width:72ch}
+.detail .warn{color:var(--coral);font-weight:600}
+section h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:18px}
+.finds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.find{border:1.5px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--card)}
+.find h3{font-size:21px}
+.find .tag{font-size:13px;font-weight:700;margin-bottom:6px}
+.find ul{padding-left:20px;margin:10px 0 0}.find li{margin:5px 0}
+.tag.good{color:var(--green)}.tag.bk{color:var(--brown)}.tag.warn{color:var(--coral)}.tag.open{color:var(--amber)}
+table{border-collapse:collapse;width:100%;max-width:980px;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:700}
+ol.steps{max-width:80ch;padding-left:22px}ol.steps li{margin:10px 0}
+.src{font-size:15px;max-width:80ch}.src li{margin:6px 0;overflow-wrap:anywhere}
+a{color:var(--green)}
+.note{font-size:14px;color:var(--mute);max-width:80ch}
+@media(max-width:600px){.stat b{font-size:28px}.card{width:160px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Mom's book takes your tree back to 1797</h1>
+<p>Your mom, Nancy, started this family record book on June 11, 2000 and dedicated it to her grandmother, Joyce D. Noyes. Her pedigree pages fill almost every gap on your mother's side, back to Julia Ann Tarleton, born in Baltimore in 1797. They also match the earlier research on the Noyes and Browne lines and solve the "Charles Nelson…" hint. Your father's side is still the thin branch.</p>
+<div class="stats" id="stats"></div>
+</div></header>
+
+<main>
+<section class="band" style="padding-bottom:12px"><div class="wrap">
+<div class="legend">
+<span><i style="background:var(--sage);border:2px solid var(--green)"></i>Mom's book and records agree</span>
+<span><i style="background:var(--brownbg);border-color:var(--brown)"></i>From Mom's book</span>
+<span><i></i>Ancestry or public records only</span>
+<span><i style="background:var(--amberbg);border:1.5px dashed var(--amber)"></i>Lead, not confirmed</span>
+<span style="color:var(--coral);font-weight:700">Check = sources disagree</span>
+</div>
+<div class="chips" id="chips"></div>
+<p class="hint">Tap anyone to see everything known about them. On a phone, swipe sideways to go further back.</p>
+<div class="scroll" id="sc"><div class="chart" id="chart"></div></div>
+<div class="detail" id="detail" aria-live="polite" hidden></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>What changed with Mom's book</h2>
+<div class="finds">
+<div class="find"><div class="tag good">Book and records agree</div><h3>The Noyes and Browne research holds up</h3>
+<ul><li>Earl Alvin Noyes's parents are John William Noyes and Charlotte Mary Browne, in both the book and the public index.</li>
+<li>Charlotte's parents are Stephen W. Browne, born in Ireland, and Anna Swanton, in both sources as well.</li>
+<li>Earl's death in New York, from the index, matches the book: he died Apr 30, 1994 and was buried in Oneida, NY.</li></ul></div>
+<div class="find"><div class="tag good">Mystery solved</div><h3>Joyce was Ida Louesa Dunbar</h3>
+<ul><li>"Joyce L Noyes" was born Ida Louesa Dunbar on July 22, 1910 in Brule County, SD. The "D." in the book's dedication stands for Dunbar.</li>
+<li>Ancestry's cut-off hint "Charles Nelson… (1886)" is her father, Charles Nelson Dunbar, born Apr 4, 1886 in Aurora County, SD. You can accept it.</li>
+<li>Through him, the Dunbar, Close, Hoobler and Harlan lines go back to Ohio, West Virginia and Baltimore.</li></ul></div>
+<div class="find"><div class="tag bk">New from Mom's book</div><h3>The Wright side starts in Texas, and the Gauthiers came from French Canada</h3>
+<ul><li>Jesse Lee Wright was born Oct 24, 1907 in Sayre, Oklahoma and was an electrician who ran Wright Electric in Marquette.</li>
+<li>Jesse's father, William Wright, was born in Texas in 1856, and his grandfather, Robert Adolphus Wright, in Mississippi in 1829.</li>
+<li>Bertha's full name was Albertha Rose Gauthier. Her parents, Julius Gauthier and Anna (Hannah?) DesJardins, were French Canadians. Julius worked for the railroad and Anna ran a grocery store.</li></ul></div>
+<div class="find"><div class="tag warn">Where the sources disagree</div><h3>Five things to settle before entering them</h3>
+<ul><li><b>Charlotte Browne's birth:</b> the book says May 21, 1883, but the index says May 1884. Your app agrees with the book.</li>
+<li><b>Stephen Browne:</b> the book has "Stephen W.", died about 1922 in White Lake, SD. The index has "Stephen L.", died 12 Jul 1921, and lists a <i>Stephen William</i> Browne as his father. Online trees may have split one man into two generations.</li>
+<li><b>Anna Swanton:</b> the book says born Apr 24, 1866, but the index says 1865.</li>
+<li><b>Jesse Wright:</b> the book says born 1907, but your Ancestry tree says 1908.</li>
+<li><b>Charles Nelson Dunbar's death</b> reads "Feb 16, 1984", which would make him 97. Check it against his grave or obituary in case it's 1954.</li></ul></div>
+<div class="find"><div class="tag open">Still open</div><h3>Where the tree still stops</h3>
+<ul><li><b>Your father's side above Grandpa:</b> the book doesn't cover it. The Ancestry tree has William C Watson (Ontario 1920 – Flagler Beach 1983), then John Watson and Lizzie Russell.</li>
+<li><b>Grandma Roz's parents:</b> not in the book. Her sisters Pat (Jones) Brown and Beth (Jones) Sprague are the best people to ask.</li>
+<li><b>Henry D Clayton and Majorie L Lekerd:</b> there's a strong lead tying Henry to the famous Alabama Claytons, but it isn't proven yet. See "The Clayton question" below.</li>
+<li><b>The parents of Christine Carlson, Julius Gauthier and Anna DesJardins, and of Strange W. Noyes and Relda Courtney:</b> the book leaves these blank.</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="clayton-question" style="background:var(--amberbg)"><div class="wrap">
+<h2>The Clayton question: are you related to the general?</h2>
+<p class="note" style="margin:-6px 0 18px;color:var(--ink)">Possibly. There's a strong lead, but no record yet ties your Henry D Clayton to the famous family. Here's what's solid, what's likely and what isn't.</p>
+<div class="finds">
+<div class="find"><div class="tag good">Solid</div><h3>Your great-grandfather was a WWII Army captain</h3>
+<ul><li>William C. Watson (1920–1983) is buried at Flagler Memorial Gardens in Flagler Beach, and his headstone reads "Capt. US ARMY, WWII".</li>
+<li>That matches the index record: born in Ontario in 1920, died in Flagler Beach in 1983.</li>
+<li>He probably married Mary D Clayton during or just after the war, since their son William Arthur was born in July 1945.</li></ul></div>
+<div class="find"><div class="tag open">Best lead</div><h3>Henry Delmar Clayton, born 1898 in Barbour County, Alabama</h3>
+<ul><li>Born 6 Oct 1898 in Barbour County, the Claytons' home county. Died 27 Sep 1960 in Huntersville, NC, and buried at St. Mark's Episcopal. BillionGraves lists him as "Sr."</li>
+<li>"Delmar" is a common spelling of DeLamar, the General's middle name.</li>
+<li>A Henry D Clayton IV (1927–2015, Asheville) and a Henry De Lamar Clayton V (1953–2020, born in Aiken, SC, later of the Cornelius and Statesville area) show the numbered name continuing in the same part of North Carolina.</li></ul></div>
+<div class="find"><div class="tag warn">Not proven yet</div><h3>Three links are still missing</h3>
+<ul><li>That this 1898 Henry is the Henry D Clayton who married Majorie Lekerd and fathered Mary D.</li>
+<li>That he's the General's grandson. None of the General's grandsons listed on Find a Grave is named Henry, except Joseph Averett's son, who died as a child in 1890.</li>
+<li>Which son was his father. Jeff Davis Clayton (1869–1941), who lived in Clayton, AL, and Junius Pugh Clayton (1871–1936), who married in 1897, fit best by age and place.</li></ul></div>
+<div class="find"><div class="tag warn">The Sir Robert Clayton claim</div><h3>This one can't be a direct line</h3>
+<ul><li>Sir Robert Clayton (1629–1707), the Lord Mayor of London, had only one child, who died as an infant. His estate went to his nephew William, who later became the 1st Baronet.</li>
+<li>So no one is his direct descendant. Wikipedia's claim about Judge Clayton has no source behind it.</li>
+<li>At most, the Alabama Claytons could be distant cousins of his family, and even that hasn't been shown.</li></ul></div>
+<div class="find"><div class="tag bk">If the lead holds</div><h3>How you'd be related</h3>
+<ul><li>You → Dad → Grandpa William Arthur Watson → Mary D Clayton → Henry D Clayton (your 2x great-grandfather) → a son of the General (3x great-grandfather) → <b>Gen. Henry DeLamar Clayton</b> (4x great-grandfather).</li>
+<li>Judge Henry D. Clayton Jr., author of the Clayton Antitrust Act, would be your 3x great-granduncle.</li></ul></div>
+</div>
+<h3 style="font-size:22px;margin:26px 0 6px">Records that would settle it</h3>
+<ol class="steps">
+<li><b>1940 US census:</b> look for Henry D Clayton with wife Marjorie and daughter Mary. It's free on FamilySearch with a free account, and it gives everyone's age and birthplace.</li>
+<li><b>Henry Delmar Clayton's 1960 North Carolina death certificate:</b> NC certificates list the parents' names, which would show directly whether he was the General's grandson.</li>
+<li><b>1900 census for Barbour County, Alabama:</b> find a one-year-old Henry D Clayton and see whose household he's in.</li>
+<li><b>Mary D Clayton and William C Watson's marriage record</b> (about 1944–45) or his WWII Army records, which list next of kin.</li>
+<li><b>AncestryDNA:</b> if you or a parent has tested, look for matches with General Clayton's descendants. ThruLines suggests these connections automatically.</li>
+</ol>
+</div></section>
+
+<section class="band" style="background:var(--brownbg)"><div class="wrap">
+<h2>Also in Mom's book</h2>
+<p class="note" style="margin-top:-6px">Aunts, uncles and cousins aren't in the chart above, which shows direct ancestors only. Living relatives are listed with names only.</p>
+<table class="stack">
+<thead><tr><th>Who</th><th>Relation to you</th><th>Details from the book</th></tr></thead>
+<tbody>
+<tr><td>William Arthur Watson II &amp; Nancy Ann Noyes</td><td>Your parents</td><td>Married Sep 2, 1995 at St. Stephen's Catholic Community, Winter Springs, Florida, by Father John Bluett</td></tr>
+<tr><td>Brian Andrew Watson</td><td>Brother</td><td>Born 1999 in Somerville, New Jersey</td></tr>
+<tr><td>Amy Elizabeth Watson</td><td>Aunt (Dad's sister)</td><td>Married Brendan Grapo; son Ethan Armstrong Grapo</td></tr>
+<tr><td>Gary Stephen Noyes</td><td>Uncle (Mom's brother)</td><td>Born 1968; married Caroline Elizabeth (Timko); sons Grant Michael and Michael Earl Noyes</td></tr>
+<tr><td>"Libby" Watson Valentine</td><td>Great-aunt (Grandpa William's sister)</td><td>Married James Valentine; children James, Robert and Michelle (Valentine) Mercer</td></tr>
+<tr><td>Patricia "Pat" (Jones) Brown</td><td>Great-aunt (Grandma Roz's sister)</td><td>Married Don Brown</td></tr>
+<tr><td>Elizabeth "Beth" (Jones) Sprague</td><td>Great-aunt (Grandma Roz's sister)</td><td>Married Steve Sprague; sons Steve and Kevin Sprague</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band" style="background:var(--sage)"><div class="wrap">
+<h2>Next steps in the Ancestry app</h2>
+<ol class="steps">
+<li><b>Fix Joyce:</b> rename her Ida Louesa "Joyce" Dunbar and accept the Charles Nelson Dunbar hint. Then add her mother, Mary Louesa Williams (1885–1966).</li>
+<li><b>Fix the Wrights:</b> change Jesse's birth to Oct 24, 1907 in Sayre, Oklahoma, and Bertha's name to Albertha Rose Gauthier (May 30, 1910 – Oct 16, 1994, Marquette).</li>
+<li><b>Accept John William Noyes and Charlotte Browne</b> as Earl's parents. Add Strange W. Noyes and Relda Courtney above John, and Stephen W. Browne and Anna Swanton above Charlotte.</li>
+<li><b>Enter the Ohio lines</b> (Dunbar, Close, Hoobler, Harlan, Tarleton). Families from the 1800s usually have lots of census hints and other members' trees to check against.</li>
+<li><b>For the Gauthiers,</b> search the Drouin Collection, the Quebec Catholic church records on Ancestry, for Julius Gauthier and Anna DesJardins's marriage around 1897.</li>
+<li><b>Add the book as a source.</b> Upload these page photos to each person, with the citation "Family record book compiled by Nancy N. Watson, begun June 11, 2000."</li>
+<li><b>Your dad's side:</b> look for John and Lizzie Watson with baby William in the 1921 Census of Canada, and ask Grandma Roz's sisters about the Jones family.</li>
+</ol>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Sources</h2>
+<ul class="src">
+<li>"Our Family Tree" record book, compiled by Nancy N. Watson, begun June 11, 2000. 13 pages photographed by Matthew Watson: the dedication, marriage page, genealogy and family pages, the children page, and the ancestral charts on pages 35–36 and the page after.</li>
+<li><a href="https://www.ancestry.com/genealogy/records/results?firstName=earl&lastName=noyes">Ancestry: Earl Noyes records (son of John W Noyes and Charlotte M Browne)</a></li>
+<li><a href="https://www.ancestry.com/genealogy/records/charlotte-m-browne-24-14d21r1">Ancestry: Charlotte M Browne, born 1884 Nebraska</a></li>
+<li><a href="https://www.ancestry.com/genealogy/records/results?firstName=stephen&lastName=browne">Ancestry: Stephen L Browne, 1859 Ireland – 1921</a></li>
+<li><a href="https://www.ancestry.com/genealogy/records/results?firstName=william&middleName=charles&lastName=watson">Ancestry: William Charles Watson, 1920 Ontario – 1983 Flagler Beach</a></li>
+<li><a href="https://www.findagrave.com/memorial/116748842/william_c-watson">Find a Grave: William C. Watson (1920–1983), Flagler Memorial Gardens</a></li>
+<li><a href="https://www.findagrave.com/memorial/90825542/henry-delmar-clayton">Find a Grave: Henry Delmar Clayton (1898–1960), Huntersville, NC</a></li>
+<li><a href="https://billiongraves.com/grave/Henry-Delmar-Clayton/7519642">BillionGraves: Henry Delmar Clayton Sr.</a></li>
+<li><a href="https://www.findagrave.com/memorial/328629451/henry-d-clayton">Find a Grave: Henry D Clayton IV (1927–2015), Asheville, NC</a></li>
+<li><a href="https://www.tributearchive.com/obituaries/14973322/Henry-Delamar-Clayton-V">Obituary: Henry De Lamar Clayton V (1953–2020)</a></li>
+<li><a href="https://www.findagrave.com/memorial/8847/henry-delamar-clayton">Find a Grave: Gen. Henry Delamar Clayton (1827–1889) and his children</a></li>
+<li><a href="https://encyclopediaofalabama.org/article/henry-delamar-clayton-sr/">Encyclopedia of Alabama: Henry DeLamar Clayton Sr.</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Henry_D._Clayton_Jr.">Wikipedia: Henry D. Clayton Jr.</a> and <a href="https://en.wikipedia.org/wiki/Robert_Clayton_(City_of_London_MP)">Sir Robert Clayton</a></li>
+<li><a href="https://kwx.liehendr.com/content/wikisource_en_all_maxi_2022-09/A/Page%3ADictionary_of_National_Biography_volume_11.djvu/24">Dictionary of National Biography, vol. 11: Sir Robert Clayton's only child died an infant</a></li>
+</ul>
+<p class="note">Ancestry's public record pages are summaries built from members' trees, not original documents. Your mom's book is a family record, and it's strongest for people she knew. Treat both as strong leads, and attach a census, vital record or gravestone before treating anything as settled.</p>
+</div></section>
+</main>
+
+<script>
+{
+const P=(n,y,s,facts,note,f,m,o={})=>({n,y,s,facts,note,f,m,...o});
+const U=note=>P('Not yet found','','unknown',[],note);
+const tree=
+P('Matthew Allen Watson','b. 2002, Orlando, FL','book',['Born 2002 in Orlando, Florida'],'You. The book lists you and your brother Brian on its "Our Children" page.',
+ P('William Arthur Watson II','b. 1969, Memphis, TN','book',['Born 1969 in Memphis, Tennessee','Married Nancy Ann Noyes on Sep 2, 1995 in Winter Springs, Florida','Sister: Amy Elizabeth Watson'],'Your father.',
+  P('William Arthur Watson','b. 1945 (July)','book',['Born in July; Ancestry gives the year as 1945','Married Roz Allen Jones','Children: William Arthur II and Amy Elizabeth','Sister: "Libby," who married James Valentine'],'Your grandfather. Ancestry lists him as "Arthur W Watson", but the book gives his full name as William Arthur Watson. Rename him so the two match.',
+   P('William Charles Watson','1920 – 1983','records',['Born 26 Apr 1920 in Ontario, Canada','Died 27 Dec 1983 in Flagler Beach, Florida','Buried in Flagler Memorial Gardens; his headstone reads "Capt. US ARMY, WWII"','Parents (per index): John Watson and Lizzie Russell'],'From Ancestry, a public index and Find a Grave. He was Canadian-born but served as a US Army captain in WWII, so his Army enlistment or service record should list his wife and next of kin. Next step: find him in the 1921 Canadian census.',
+    P('John Watson','1884 – 1954','records',['In your Ancestry tree'],'No public record of his parents found yet. The 1921 Canadian census should give his birthplace.'),
+    P('Elizabeth "Lizzie" Russell','Deceased','records',['Recorded as "Lizzie Russell" in the index'],'Ancestry also suggested an "Elizabeth K…, 1884–1977". She may be the same woman. Check the 1921 Canadian census.'),{id:'watson'}),
+   P('Mary D Clayton','Deceased','records',['In your Ancestry tree as William C Watson\'s wife','Probably born in the early 1920s; her son William Arthur was born in July 1945'],'Not in Mom\'s book. A marriage record for her and William C Watson, probably around 1944, would name her parents and settle the Clayton question.',
+    P('Henry D Clayton','Possibly 1898 – 1960','lead',['In your Ancestry tree as Mary\'s father','Best public match: Henry Delmar Clayton, born 6 Oct 1898 in Barbour County, Alabama','Died 27 Sep 1960 in Huntersville, NC; buried at St. Mark\'s Episcopal Church; BillionGraves calls him "Sr."'],'Barbour County is the famous Claytons\' home county, and "Delmar" is a common spelling of DeLamar. A Henry D Clayton IV (1927–2015) and a Henry De Lamar Clayton V (1953–2020) lived in the same part of North Carolina. Nothing found yet proves this is your Henry or names his wife Marjorie.',
+     P('A son of the General?','Jeff Davis or Junius Pugh?','lead',['Jeff Davis Clayton (1869–1941) lived and died in Clayton, Barbour County','Junius Pugh Clayton (1871–1936) married in 1897','Lee Johnston Clayton married in 1902, so he\'s unlikely','Joseph Averett Clayton\'s son Henry D. died as a child in 1890'],'Not proven. If the 1898 Henry is the General\'s grandson, one of these sons is the most likely father, based on age and where they lived. The 1900 census for Barbour County would show which household a one-year-old Henry D was in.',
+      P('Gen. Henry DeLamar Clayton','1827 – 1889','lead',['Born 7 Mar 1827 in Pulaski County, Georgia','Confederate major general; later president of the University of Alabama','Died 3 Oct 1889 in Tuscaloosa; buried in Fairview Cemetery, Eufaula'],'The famous Clayton. If the lead holds, he\'d be your 4x great-grandfather, and Judge Henry D. Clayton Jr. (author of the Clayton Antitrust Act) would be your 3x great-granduncle. This is unproven.',null,null,{id:'general'}),
+      P('Victoria Virginia Hunter','1832 – 1908','lead',['Married the General in 1850; they had 13 children','Daughter of Gen. John Lingard Hunter'],'Only if the lead holds.')),
+     U('Henry\'s mother: unknown until his parents are confirmed.'),{id:'clayton'}),
+    P('Majorie L Lekerd','Deceased','records',[],'"Lekerd" is extremely rare and may be a misspelling. Try Lockerd, Leckard and Lekard. Her marriage record to Henry would also help confirm which Henry D Clayton he was.'))),
+  P('Roz Allen (Jones) Watson','b. 1946 (November)','book',['Born in November; Ancestry gives the year as 1946','Sisters: Patricia "Pat" (Jones) Brown and Elizabeth "Beth" (Jones) Sprague'],'Your grandmother. The book doesn\'t name her parents. Her sisters would know.',
+   U('Roz\'s father: not in the book. Ask Grandma Roz or her sisters.'),U('Roz\'s mother: not in the book. Ask Grandma Roz or her sisters.'))),
+ P('Nancy Ann (Noyes) Watson','b. 1970, Mt. Clemens, MI','book',['Born 1970 in Mt. Clemens, Michigan','Married Sep 2, 1995 in Winter Springs, Florida','Compiled this family record book, starting June 11, 2000','Brother: Gary Stephen Noyes'],'Your mother, and the author of the record book.',
+  P('Eugene Edwin "Gene" Noyes','b. 1939, Sayre, PA','book',['Born 1939 in Sayre, Pennsylvania','Married Judy Ann Wright on April 14, 1967 in Utica, Michigan','Financial manager at AT&T (retired)'],'Your maternal grandfather.',
+   P('Earl Alvin Noyes','1909 – 1994','confirmed',['Born May 11, 1909 in Seward County, Nebraska','Married Aug 30, 1934 in White Lake, South Dakota','Died Apr 30, 1994; buried in Oneida, New York','United Methodist minister; Rotary Club; loved classical music'],'The book and the public index agree on his name, years and parents. The index\'s note that he died in New York matches the book.',
+    P('John William Noyes','1871 – 1956','confirmed',['Born Aug 27, 1871 in Lawrence, Indiana','Farmer','Married Charlotte Browne on Oct 10, 190_ in Nebraska (the last digit is hard to read)','Died June 13, 1956 in Wessington Springs, Jerauld County, SD'],'Ancestry\'s "potential father" for Earl. The book confirms him.',
+     P('Strange W. Noyes','1840 – 1911','book',['Born 1840; died 1911'],'From Mom\'s book. His parents aren\'t recorded. Search the 1850 or 1860 census for a Strange Noyes; it\'s an unusual first name, which makes him easier to find.'),
+     P('Relda Courtney','1838 – 1918','book',['Born 1838; died 1918'],'From Mom\'s book. Her parents aren\'t recorded.')),
+    P('Charlotte Mary "Lottie" Browne','1883 – 1966','confirmed',['Born May 21, 1883 in Nebraska (per the book)','Died May 1, 1966 in Mitchell, Davison County, SD'],'The book and the index agree she is Earl\'s mother.',
+     P('Stephen W. Browne','b. Ireland · d. abt 1922','confirmed',['Born in Ireland (the index says 21 Sep 1859)','Died about 1922 in White Lake, SD, per the book; the index says 12 Jul 1921'],'Confirmed as Charlotte\'s father. The book calls him "Stephen W.", but the index calls him "Stephen L." and lists a separate "Stephen William Browne" as his father. That may be the same man counted twice.',
+      P('Stephen William Browne?','Ireland','lead',['Listed only in online trees'],'This may be a duplicate of Stephen W. himself. Don\'t add him until an Irish baptism or emigration record confirms it.'),
+      P('Patience Swanton?','Ireland','lead',['Listed only in online trees'],'She has the same surname as Stephen\'s wife, Anna Swanton. Check before adding.'),{id:'browne',x:1}),
+     P('Anna (Annie) Swanton','1866 – 1943','confirmed',['Born Apr 24, 1866 (the index says 1865)','Died May 1, 1943 in Mitchell, SD'],'The book and the index agree on her name and her marriage to Stephen Browne.',null,null,{x:1}),{x:1}),{id:'noyes'}),
+   P('Ida Louesa "Joyce" (Dunbar) Noyes','1910 – 2001','book',['Born July 22, 1910 in Brule County, South Dakota','Married Earl Alvin Noyes on Aug 30, 1934 in White Lake, SD','Died May 1, 2001; buried in Oneida, New York','Teacher and homemaker; loved knitting','The record book is dedicated to her'],'Your great-grandmother. Ancestry shows her as "Joyce L Noyes", and the "L" stands for Louesa. Her maiden name, Dunbar, solves the cut-off "Charles Nelson…" hint.',
+    P('Charles Nelson Dunbar','1886 – 1984?','confirmed',['Born Apr 4, 1886 in Aurora County, South Dakota','Farmer','Married Dec 23, 1908 in White Lake, Aurora County, SD','Died Feb 16, 1984 (as written) in Mitchell, Davison County, SD'],'He\'s the "Charles Nelson…, b. 1886" hint in your app. The book gives his death as 1984, which would make him 97. That\'s possible, but check a gravestone or obituary to rule out 1954.',
+     P('James Henry Dunbar','1854 – 1950','book',['Born Apr 14, 1854 in Wattsville, Ohio','Married Feb 14, 1878 in Ohio','Died Jul 17, 1950 in Mitchell, SD'],'From Mom\'s book.',
+      P('George Taylor Dunbar','','book',['Married Rachel Close'],'From Mom\'s book. No dates are recorded.'),
+      P('Rachel Close','1818 – 1894','book',['Born Sep 6, 1818 in Salineville(?), Ohio','Died Oct 14, 1894 in Aurora County, SD'],'From Mom\'s book. She moved west with the family, which may be how the Dunbars reached South Dakota.',
+       P('Joseph Close','d. 1848','book',['Died Jan 31, 1848'],'From a note in the book\'s margin.'),
+       P('Mary J. Close','','book',[],'From a note in the book\'s margin. Only her first name and initial are recorded.')),{id:'dunbar'}),
+     P('Ida Mae Hoobler','1859 – 1942','book',['Born Sep 24, 1859 in New Martinsville, West Virginia','Died Oct 23, 1942 in Mitchell, SD'],'From Mom\'s book.',
+      P('Alexander Campbell Hoobler','1828 – 1907','book',['Born Feb 13, 1828 in Wattsville, Ohio','Married Caroline Udora Harlan on Jan 5, 1851','Died Nov 16, 1907 in Ohio'],'From Mom\'s book.',
+       P('William Addison Hoobler','','book',[],'From a note in the book\'s margin.'),
+       P('Mary Spears','','book',[],'From a note in the book\'s margin.'),{id:'hoobler'}),
+      P('Caroline Udora Harlan','1827 – 1901','book',['Born 1827','Died Mar 20, 1901 in Ohio'],'From Mom\'s book.',
+       P('Eli T. Harlan','m. 1816','book',['Married Julia Ann Tarleton on June 13, 1816 in Jefferson County, Ohio'],'From a note in the book\'s margin.'),
+       P('Julia Ann Tarleton','1797 – 1892','book',['Born Jan 11, 1797 in Baltimore, Maryland','Died Jan 21, 1892 in Steubenville, Jefferson County, Ohio'],'The earliest-born person in the tree, and your 5x great-grandmother.')))),
+    P('Mary Louesa Williams','1885 – 1966','book',['Born Apr 8, 1885 in Arthur, Ida County, Iowa','Died Oct 4, 1966 in Mitchell, Davison County, SD'],'From Mom\'s book. Joyce\'s mother, and Ancestry\'s missing "potential mother".',
+     P('Manley Elias Williams','1844 – 1932','book',['Born Sep 27, 1844 in Oswego County, New York','Married Aug 17, 1880 in Green Mountain, Marshall County, Iowa','Died Dec 18, 1932 in White Lake, SD'],'From Mom\'s book. His birth year is written over and looks like 1844.',
+      P('Darius Williams','','book',[],'From Mom\'s book.'),
+      P('Phebe (or Melvina) Williams','','book',[],'From Mom\'s book. Nancy wasn\'t sure of her first name.'),{id:'williams'}),
+     P('Louesa Jane Richardson','1855 – 1930','book',['Born May 14, 1855 in Janesville, Wisconsin','Died Jun 15, 1930 in White Lake, SD'],'From Mom\'s book. "Louesa" passed down to her daughter Mary Louesa and her granddaughter Ida Louesa (Joyce).',
+      P('Royal Olin Richardson','','book',[],'From Mom\'s book.'),
+      P('Susan Carey','','book',[],'From Mom\'s book.'))))),
+  P('Judy Ann (Wright) Noyes','b. 1942, Marquette, MI','book',['Born 1942 in Marquette, Michigan','Married Eugene Noyes on April 14, 1967 in Utica, Michigan','Teacher and homemaker'],'Your maternal grandmother.',
+   P('Jesse Lee Wright','1907 – 1991','book',['Born Oct 24, 1907 in Sayre, Oklahoma','Married about 1930 in Marquette, Michigan','Died Apr 14, 1991 in Marquette, Michigan','Electrician (Wright Electric)'],'Your Ancestry tree says born 1908, but the book says 1907.',
+    P('William Wright','b. 1856, Texas','book',['Born Oct 16, 1856 in Texas (Burnet, or Cisco in Eastland County)'],'From Mom\'s book.',
+     P('Robert Adolphus Wright','b. 1829','book',['Born Mar 12, 1829 in Monroe, Mississippi'],'From Mom\'s book.'),
+     P('Ann W. Tuton','','book',[],'From Mom\'s book.'),{id:'wright'}),
+    P('Christine Carlson','Texas','book',['Born in Texas'],'From Mom\'s book. Her parents are blank.'),{x:1}),
+   P('Albertha Rose "Bertha" (Gauthier) Wright','1910 – 1994','book',['Born May 30, 1910 in Marquette, Michigan','Married Jesse Lee Wright about 1930 in Marquette','Died Oct 16, 1994 in Marquette, Michigan','Homemaker'],'Ancestry shows her as "Bertha R Wright". Her full maiden name is Albertha Rose Gauthier.',
+    P('Julius Gauthier','b. abt 1867','book',['Born about 1867 in French Canada','Worked for the railroad','Married about 1897'],'From Mom\'s book. Quebec Catholic records (the Drouin Collection) should have his baptism.',null,null,{id:'gauthier'}),
+    P('Anna (Hannah?) DesJardins','b. abt 1875','book',['Born about 1875 in French Canada','Ran a grocery store'],'From Mom\'s book. Nancy wasn\'t sure whether she went by Anna or Hannah.')))));
+const lab={book:"Mom's book",confirmed:'Confirmed',records:'Ancestry',lead:'Lead',unknown:''};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const all=[];
+const node=p=>{const i=all.push(p)-1;const kids=(p.f||p.m);
+ return `<div class="node${kids?' has':''}"><button class="card ${p.s}" data-i="${i}"${p.id?` id="p-${p.id}"`:''}><span class="n">${esc(p.n)}</span>${p.y?`<span class="y">${esc(p.y)}</span>`:''}${lab[p.s]?`<span class="t">${lab[p.s]}</span>`:''}${p.x?'<span class="x">Check</span>':''}</button>${kids?`<div class="parents">${node(p.f||U('Not yet found.'))}${node(p.m||U('Not yet found.'))}</div>`:''}</div>`};
+const chart=document.getElementById('chart');chart.innerHTML=node(tree);
+const named=all.filter((p,i)=>i>0&&p.s!=='unknown');
+const depth=p=>p?1+Math.max(depth(p.f),depth(p.m)):0;
+document.getElementById('stats').innerHTML=[[named.length,'ancestors named'],[named.filter(p=>p.s==='book'||p.s==='confirmed').length,'from Mom\'s book'],[depth(tree),'generations deep'],[all.filter(p=>p.x).length,'dates to double-check']].map(([b,t])=>`<div class="stat"><b>${b}</b><span>${t}</span></div>`).join('');
+const det=document.getElementById('detail');let sel=null;
+const show=i=>{const p=all[i];if(sel)sel.classList.remove('sel');sel=chart.querySelector(`[data-i="${i}"]`);sel.classList.add('sel');
+ det.hidden=false;det.innerHTML=`<button class="close" id="cls">Close</button><h3>${esc(p.n)}</h3><p class="who">${esc(p.y||'')}${lab[p.s]?(p.y?' · ':'')+lab[p.s]:''}</p>${p.facts&&p.facts.length?`<ul>${p.facts.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:''}<p${p.x?' class="warn"':''}>${esc(p.note||'')}</p>`};
+det.addEventListener('click',e=>{if(e.target.id==='cls'){det.hidden=true;if(sel)sel.classList.remove('sel')}});
+chart.addEventListener('click',e=>{const b=e.target.closest('.card');if(b)show(+b.dataset.i)});
+const sc=document.getElementById('sc');
+const jump=(el,smooth)=>{sc.scrollTo({left:Math.max(0,sc.scrollLeft+el.getBoundingClientRect().left-sc.getBoundingClientRect().left-24),behavior:smooth&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'auto'})};
+const jumps=[['Watson','watson'],['Clayton','clayton'],['General Clayton','general'],['Noyes','noyes'],['Browne','browne'],['Dunbar','dunbar'],['Hoobler & Harlan','hoobler'],['Williams','williams'],['Wright','wright'],['Gauthier','gauthier']];
+const ch=document.getElementById('chips');ch.innerHTML=jumps.map(([t,id])=>`<button class="chip" data-j="${id}">${esc(t)}</button>`).join('');
+ch.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const el=document.getElementById('p-'+b.dataset.j);
+ jump(el,true);el.scrollIntoView({block:'center',inline:'nearest'});show(+el.dataset.i);el.focus({preventScroll:true})});
+const start=all.findIndex(p=>p.n==='Charles Nelson Dunbar');
+if(sc.clientWidth<760)jump(chart.querySelector(`[data-i="${start}"]`),false);
+}
+</script>
+</body>
+</html>

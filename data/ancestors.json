@@ -1,0 +1,877 @@
+{
+  "about": "Direct ancestors of Matthew Allen Watson (b. 2002). Ahnentafel numbering: 1 = Matthew, father of n = 2n, mother of n = 2n+1. Status values: mom_record_book, book_and_records_agree, ancestry_or_public_records_only, unconfirmed_lead.",
+  "generated": "2026-12-02",
+  "people": [
+    {
+      "ahnentafel": 1,
+      "generation": 0,
+      "relationship_to_matthew": "self",
+      "name": "Matthew Allen Watson",
+      "summary": "b. 2002, Orlando, FL",
+      "status": "mom_record_book",
+      "facts": [
+        "Born 2002 in Orlando, Florida"
+      ],
+      "note": "You. The book lists you and your brother Brian on its \"Our Children\" page.",
+      "needs_check": false,
+      "father_ahnentafel": 2,
+      "mother_ahnentafel": 3
+    },
+    {
+      "ahnentafel": 2,
+      "generation": 1,
+      "relationship_to_matthew": "father",
+      "name": "William Arthur Watson II",
+      "summary": "b. 1969, Memphis, TN",
+      "status": "mom_record_book",
+      "facts": [
+        "Born 1969 in Memphis, Tennessee",
+        "Married Nancy Ann Noyes on Sep 2, 1995 in Winter Springs, Florida",
+        "Sister: Amy Elizabeth Watson"
+      ],
+      "note": "Your father.",
+      "needs_check": false,
+      "father_ahnentafel": 4,
+      "mother_ahnentafel": 5
+    },
+    {
+      "ahnentafel": 4,
+      "generation": 2,
+      "relationship_to_matthew": "grandfather",
+      "name": "William Arthur Watson",
+      "summary": "b. 1945 (July)",
+      "status": "mom_record_book",
+      "facts": [
+        "Born in July; Ancestry gives the year as 1945",
+        "Married Roz Allen Jones",
+        "Children: William Arthur II and Amy Elizabeth",
+        "Sister: \"Libby,\" who married James Valentine"
+      ],
+      "note": "Your grandfather. Ancestry lists him as \"Arthur W Watson\", but the book gives his full name as William Arthur Watson. Rename him so the two match.",
+      "needs_check": false,
+      "father_ahnentafel": 8,
+      "mother_ahnentafel": 9
+    },
+    {
+      "ahnentafel": 8,
+      "generation": 3,
+      "relationship_to_matthew": "great-grandfather",
+      "name": "William Charles Watson",
+      "summary": "1920 – 1983",
+      "status": "ancestry_or_public_records_only",
+      "facts": [
+        "Born 26 Apr 1920 in Ontario, Canada",
+        "Died 27 Dec 1983 in Flagler Beach, Florida",
+        "Buried in Flagler Memorial Gardens; his headstone reads \"Capt. US ARMY, WWII\"",
+        "Parents (per index): John Watson and Lizzie Russell"
+      ],
+      "note": "From Ancestry, a public index and Find a Grave. He was Canadian-born but served as a US Army captain in WWII, so his Army enlistment or service record should list his wife and next of kin. Next step: find him in the 1921 Canadian census.",
+      "needs_check": false,
+      "father_ahnentafel": 16,
+      "mother_ahnentafel": 17
+    },
+    {
+      "ahnentafel": 16,
+      "generation": 4,
+      "relationship_to_matthew": "2x great-grandfather",
+      "name": "John Watson",
+      "summary": "1884 – 1954",
+      "status": "ancestry_or_public_records_only",
+      "facts": [
+        "In your Ancestry tree"
+      ],
+      "note": "No public record of his parents found yet. The 1921 Canadian census should give his birthplace.",
+      "needs_check": false,
+      "father_ahnentafel": null,
+      "mother_ahnentafel": null
+    },
+    {
+      "ahnentafel": 17,
+      "generation": 4,
+      "relationship_to_matthew": "2x great-grandmother",
+      "name": "Elizabeth \"Lizzie\" Russell",
+      "summary": "Deceased",
+      "status": "ancestry_or_public_records_only",
+      "facts": [
+        "Recorded as \"Lizzie Russell\" in the index"
+      ],
+      "note": "Ancestry also suggested an \"Elizabeth K…, 1884–1977\". She may be the same woman. Check the 1921 Canadian census.",
+      "needs_check": false,
+      "father_ahnentafel": null,
+      "mother_ahnentafel": null
+    },
+    {
+      "ahnentafel": 9,
+      "generation": 3,
+      "relationship_to_matthew": "great-grandmother",
+      "name": "Mary D Clayton",
+      "summary": "Deceased",
+      "status": "ancestry_or_public_records_only",
+      "facts": [
+        "In your Ancestry tree as William C Watson's wife",
+        "Probably born in the early 1920s; her son William Arthur was born in July 1945"
+      ],
+      "note": "Not in Mom's book. A marriage record for her and William C Watson, probably around 1944, would name her parents and settle the Clayton question.",
+      "needs_check": false,
+      "father_ahnentafel": 18,
+      "mother_ahnentafel": 19
+    },
+    {
+      "ahnentafel": 18,
+      "generation": 4,
+      "relationship_to_matthew": "2x great-grandfather",
+      "name": "Henry D Clayton",
+      "summary": "Possibly 1898 – 1960",
+      "status": "unconfirmed_lead",
+      "facts": [
+        "In your Ancestry tree as Mary's father",
+        "Best public match: Henry Delmar Clayton, born 6 Oct 1898 in Barbour County, Alabama",
+        "Died 27 Sep 1960 in Huntersville, NC; buried at St. Mark's Episcopal Church; BillionGraves calls him \"Sr.\""
+      ],
+      "note": "Barbour County is the famous Claytons' home county, and \"Delmar\" is a common spelling of DeLamar. A Henry D Clayton IV (1927–2015) and a Henry De Lamar Clayton V (1953–2020) lived in the same part of North Carolina. Nothing found yet proves this is your Henry or names his wife Marjorie.",
+      "needs_check": false,
+      "father_ahnentafel": 36,
+      "mother_ahnentafel": null
+    },
+    {
+      "ahnentafel": 36,
+      "generation": 5,
+      "relationship_to_matthew": "3x great-grandfather",
+      "name": "A son of the General?",
+      "summary": "Jeff Davis or Junius Pugh?",
+      "status": "unconfirmed_lead",
+      "facts": [
+        "Jeff Davis Clayton (1869–1941) lived and died in Clayton, Barbour County",
+        "Junius Pugh Clayton (1871–1936) married in 1897",
+        "Lee Johnston Clayton married in 1902, so he's unlikely",
+        "Joseph Averett Clayton's son Henry D. died as a child in 1890"
+      ],
+      "note": "Not proven. If the 1898 Henry is the General's grandson, one of these sons is the most likely father, based on age and where they lived. The 1900 census for Barbour County would show which household a one-year-old Henry D was in.",
+      "needs_check": false,
+      "father_ahnentafel": 72,
+      "mother_ahnentafel": 73
+    },
+    {
+      "ahnentafel": 72,
+      "generation": 6,
+      "relationship_to_matthew": "4x great-grandfather",
+      "name": "Gen. Henry DeLamar Clayton",
+      "summary": "1827 – 1889",
+      "status": "unconfirmed_lead",
+      "facts": [
+        "Born 7 Mar 1827 in Pulaski County, Georgia",
+        "Confederate major general; later president of the University of Alabama",
+        "Died 3 Oct 1889 in Tuscaloosa; buried in Fairview Cemetery, Eufaula"
+      ],
+      "note": "The famous Clayton. If the lead holds, he'd be your 4x great-grandfather, and Judge Henry D. Clayton Jr. (author of the Clayton Antitrust Act) would be your 3x great-granduncle. This is unproven.",
+      "needs_check": false,
+      "father_ahnentafel": null,
+      "mother_ahnentafel": null
+    },
+    {
+      "ahnentafel": 73,
+      "generation": 6,
+      "relationship_to_matthew": "4x great-grandmother",
+      "name": "Victoria Virginia Hunter",
+      "summary": "1832 – 1908",
+      "status": "unconfirmed_lead",
+      "facts": [
+        "Married the General in 1850; they had 13 children",
+        "Daughter of Gen. John Lingard Hunter"
+      ],
+      "note": "Only if the lead holds.",
+      "needs_check": false,
+      "father_ahnentafel": null,
+      "mother_ahnentafel": null
+    },
+    {
+      "ahnentafel": 19,
+      "generation": 4,
+      "relationship_to_matthew": "2x great-grandmother",
+      "name": "Majorie L Lekerd",
+      "summary": "Deceased",
+      "status": "ancestry_or_public_records_only",
+      "facts": [],
+      "note": "\"Lekerd\" is extremely rare and may be a misspelling. Try Lockerd, Leckard and Lekard. Her marriage record to Henry would also help confirm which Henry D Clayton he was.",
+      "needs_check": false,
+      "father_ahnentafel": null,
+      "mother_ahnentafel": null
+    },
+    {
+      "ahnentafel": 5,
+      "generation": 2,
+      "relationship_to_matthew": "grandmother",
+      "name": "Roz Allen (Jones) Watson",
+      "summary": "b. 1946 (November)",
+      "status": "mom_record_book",
+      "facts": [
+        "Born in November; Ancestry gives the year as 1946",
+        "Sisters: Patricia \"Pat\" (Jones) Brown and Elizabeth \"Beth\" (Jones) Sprague"
+      ],
+      "note": "Your grandmother. The book doesn't name her parents. Her sisters would know.",
+      "needs_check": false,
+      "father_ahnentafel": null,
+      "mother_ahnentafel": null
+    },
+    {
+      "ahnentafel": 3,
+      "generation": 1,
+      "relationship_to_matthew": "mother",
+      "name": "Nancy Ann (Noyes) Watson",
+      "summary": "b. 1970, Mt. Clemens, MI",
+      "status": "mom_record_book",
+      "facts": [
+        "Born 1970 in Mt. Clemens, Michigan",
+        "Married Sep 2, 1995 in Winter Springs, Florida",
+        "Compiled this family record book, starting June 11, 2000",
+        "Brother: Gary Stephen Noyes"
+      ],
+      "note": "Your mother, and the author of the record book.",
+      "needs_check": false,
+      "father_ahnentafel": 6,
+      "mother_ahnentafel": 7
+    },
+    {
+      "ahnentafel": 6,
+      "generation": 2,
+      "relationship_to_matthew": "grandfather",
+      "name": "Eugene Edwin \"Gene\" Noyes",
+      "summary": "b. 1939, Sayre, PA",
+      "status": "mom_record_book",
+      "facts": [
+        "Born 1939 in Sayre, Pennsylvania",
+        "Married Judy Ann Wright on April 14, 1967 in Utica, Michigan",
+        "Financial manager at AT&T (retired)"
+      ],
+      "note": "Your maternal grandfather.",
+      "needs_check": false,
+      "father_ahnentafel": 12,
+      "mother_ahnentafel": 13
+    },
+    {
+      "ahnentafel": 12,
+      "generation": 3,
+      "relationship_to_matthew": "great-grandfather",
+      "name": "Earl Alvin Noyes",
+      "summary": "1909 – 1994",
+      "status": "book_and_records_agree",
+      "facts": [
+        "Born May 11, 1909 in Seward County, Nebraska",
+        "Married Aug 30, 1934 in White Lake, South Dakota",
+        "Died Apr 30, 1994; buried in Oneida, New York",
+        "United Methodist minister; Rotary Club; loved classical music"
+      ],
+      "note": "The book and the public index agree on his name, years and parents. The index's note that he died in New York matches the book.",
+      "needs_check": false,
+      "father_ahnentafel": 24,
+      "mother_ahnentafel": 25
+    },
+    {
+      "ahnentafel": 24,
+      "generation": 4,
+      "relationship_to_matthew": "2x great-grandfather",
+      "name": "John William Noyes",
+      "summary": "1871 – 1956",
+      "status": "book_and_records_agree",
+      "facts": [
+        "Born Aug 27, 1871 in Lawrence, Indiana",
+        "Farmer",
+        "Married Charlotte Browne on Oct 10, 190_ in Nebraska (the last digit is hard to read)",
+        "Died June 13, 1956 in Wessington Springs, Jerauld County, SD"
+      ],
+      "note": "Ancestry's \"potential father\" for Earl. The book confirms him.",
+      "needs_check": false,
+      "father_ahnentafel": 48,
+      "mother_ahnentafel": 49
+    },
+    {
+      "ahnentafel": 48,
+      "generation": 5,
+      "relationship_to_matthew": "3x great-grandfather",
+      "name": "Strange W. Noyes",
+      "summary": "1840 – 1911",
+      "status": "mom_record_book",
+      "facts": [
+        "Born 1840; died 1911"
+      ],
+      "note": "From Mom's book. His parents aren't recorded. Search the 1850 or 1860 census for a Strange Noyes; it's an unusual first name, which makes him easier to find.",
+      "needs_check": false,
+      "father_ahnentafel": null,
+      "mother_ahnentafel": null
+    },
+    {
+      "ahnentafel": 49,
+      "generation": 5,
+      "relationship_to_matthew": "3x great-grandmother",
+      "name": "Relda Courtney",
+      "summary": "1838 – 1918",
+      "status": "mom_record_book",
+      "facts": [
+        "Born 1838; died 1918"
+      ],
+      "note": "From Mom's book. Her parents aren't recorded.",
+      "needs_check": false,
+      "father_ahnentafel": null,
+      "mother_ahnentafel": null
+    },
+    {
+      "ahnentafel": 25,
+      "generation": 4,
+      "relationship_to_matthew": "2x great-grandmother",
+      "name": "Charlotte Mary \"Lottie\" Browne",
+      "summary": "1883 – 1966",
+      "status": "book_and_records_agree",
+      "facts": [
+        "Born May 21, 1883 in Nebraska (per the book)",
+        "Died May 1, 1966 in Mitchell, Davison County, SD"
+      ],
+      "note": "The book and the index agree she is Earl's mother.",
+      "needs_check": true,
+      "father_ahnentafel": 50,
+      "mother_ahnentafel": 51
+    },
+    {
+      "ahnentafel": 50,
+      "generation": 5,
+      "relationship_to_matthew": "3x great-grandfather",
+      "name": "Stephen W. Browne",
+      "summary": "b. Ireland · d. abt 1922",
+      "status": "book_and_records_agree",
+      "facts": [
+        "Born in Ireland (the index says 21 Sep 1859)",
+        "Died about 1922 in White Lake, SD, per the book; the index says 12 Jul 1921"
+      ],
+      "note": "Confirmed as Charlotte's father. The book calls him \"Stephen W.\", but the index calls him \"Stephen L.\" and lists a separate \"Stephen William Browne\" as his father. That may be the same man counted twice.",
+      "needs_check": true,
+      "father_ahnentafel": 100,
+      "mother_ahnentafel": 101
+    },
+    {
+      "ahnentafel": 100,
+      "generation": 6,
+      "relationship_to_matthew": "4x great-grandfather",
+      "name": "Stephen William Browne?",
+      "summary": "Ireland",
+      "status": "unconfirmed_lead",
+      "facts": [
+        "Listed only in online trees"
+      ],
+      "note": "This may be a duplicate of Stephen W. himself. Don't add him until an Irish baptism or emigration record confirms it.",
+      "needs_check": false,
+      "father_ahnentafel": null,
+      "mother_ahnentafel": null
+    },
+    {
+      "ahnentafel": 101,
+      "generation": 6,
+      "relationship_to_matthew": "4x great-grandmother",
+      "name": "Patience Swanton?",
+      "summary": "Ireland",
+      "status": "unconfirmed_lead",
+      "facts": [
+        "Listed only in online trees"
+      ],
+      "note": "She has the same surname as Stephen's wife, Anna Swanton. Check before adding.",
+      "needs_check": false,
+      "father_ahnentafel": null,
+      "mother_ahnentafel": null
+    },
+    {
+      "ahnentafel": 51,
+      "generation": 5,
+      "relationship_to_matthew": "3x great-grandmother",
+      "name": "Anna (Annie) Swanton",
+      "summary": "1866 – 1943",
+      "status": "book_and_records_agree",
+      "facts": [
+        "Born Apr 24, 1866 (the index says 1865)",
+        "Died May 1, 1943 in Mitchell, SD"
+      ],
+      "note": "The book and the index agree on her name and her marriage to Stephen Browne.",
+      "needs_check": true,
+      "father_ahnentafel": null,
+      "mother_ahnentafel": null
+    },
+    {
+      "ahnentafel": 13,
+      "generation": 3,
+      "relationship_to_matthew": "great-grandmother",
+      "name": "Ida Louesa \"Joyce\" (Dunbar) Noyes",
+      "summary": "1910 – 2001",
+      "status": "mom_record_book",
+      "facts": [
+        "Born July 22, 1910 in Brule County, South Dakota",
+        "Married Earl Alvin Noyes on Aug 30, 1934 in White Lake, SD",
+        "Died May 1, 2001; buried in Oneida, New York",
+        "Teacher and homemaker; loved knitting",
+        "The record book is dedicated to her"
+      ],
+      "note": "Your great-grandmother. Ancestry shows her as \"Joyce L Noyes\", and the \"L\" stands for Louesa. Her maiden name, Dunbar, solves the cut-off \"Charles Nelson…\" hint.",
+      "needs_check": false,
+      "father_ahnentafel": 26,
+      "mother_ahnentafel": 27
+    },
+    {
+      "ahnentafel": 26,
+      "generation": 4,
+      "relationship_to_matthew": "2x great-grandfather",
+      "name": "Charles Nelson Dunbar",
+      "summary": "1886 – 1984?",
+      "status": "book_and_records_agree",
+      "facts": [
+        "Born Apr 4, 1886 in Aurora County, South Dakota",
+        "Farmer",
+        "Married Dec 23, 1908 in White Lake, Aurora County, SD",
+        "Died Feb 16, 1984 (as written) in Mitchell, Davison County, SD"
+      ],
+      "note": "He's the \"Charles Nelson…, b. 1886\" hint in your app. The book gives his death as 1984, which would make him 97. That's possible, but check a gravestone or obituary to rule out 1954.",
+      "needs_check": false,
+      "father_ahnentafel": 52,
+      "mother_ahnentafel": 53
+    },
+    {
+      "ahnentafel": 52,
+      "generation": 5,
+      "relationship_to_matthew": "3x great-grandfather",
+      "name": "James Henry Dunbar",
+      "summary": "1854 – 1950",
+      "status": "mom_record_book",
+      "facts": [
+        "Born Apr 14, 1854 in Wattsville, Ohio",
+        "Married Feb 14, 1878 in Ohio",
+        "Died Jul 17, 1950 in Mitchell, SD"
+      ],
+      "note": "From Mom's book.",
+      "needs_check": false,
+      "father_ahnentafel": 104,
+      "mother_ahnentafel": 105
+    },
+    {
+      "ahnentafel": 104,
+      "generation": 6,
+      "relationship_to_matthew": "4x great-grandfather",
+      "name": "George Taylor Dunbar",
+      "summary": "",
+      "status": "mom_record_book",
+      "facts": [
+        "Married Rachel Close"
+      ],
+      "note": "From Mom's book. No dates are recorded.",
+      "needs_check": false,
+      "father_ahnentafel": null,
+      "mother_ahnentafel": null
+    },
+    {
+      "ahnentafel": 105,
+      "generation": 6,
+      "relationship_to_matthew": "4x great-grandmother",
+      "name": "Rachel Close",
+      "summary": "1818 – 1894",
+      "status": "mom_record_book",
+      "facts": [
+        "Born Sep 6, 1818 in Salineville(?), Ohio",
+        "Died Oct 14, 1894 in Aurora County, SD"
+      ],
+      "note": "From Mom's book. She moved west with the family, which may be how the Dunbars reached South Dakota.",
+      "needs_check": false,
+      "father_ahnentafel": 210,
+      "mother_ahnentafel": 211
+    },
+    {
+      "ahnentafel": 210,
+      "generation": 7,
+      "relationship_to_matthew": "5x great-grandfather",
+      "name": "Joseph Close",
+      "summary": "d. 1848",
+      "status": "mom_record_book",
+      "facts": [
+        "Died Jan 31, 1848"
+      ],
+      "note": "From a note in the book's margin.",
+      "needs_check": false,
+      "father_ahnentafel": null,
+      "mother_ahnentafel": null
+    },
+    {
+      "ahnentafel": 211,
+      "generation": 7,
+      "relationship_to_matthew": "5x great-grandmother",
+      "name": "Mary J. Close",
+      "summary": "",
+      "status": "mom_record_book",
+      "facts": [],
+      "note": "From a note in the book's margin. Only her first name and initial are recorded.",
+      "needs_check": false,
+      "father_ahnentafel": null,
+      "mother_ahnentafel": null
+    },
+    {
+      "ahnentafel": 53,
+      "generation": 5,
+      "relationship_to_matthew": "3x great-grandmother",
+      "name": "Ida Mae Hoobler",
+      "summary": "1859 – 1942",
+      "status": "mom_record_book",
+      "facts": [
+        "Born Sep 24, 1859 in New Martinsville, West Virginia",
+        "Died Oct 23, 1942 in Mitchell, SD"
+      ],
+      "note": "From Mom's book.",
+      "needs_check": false,
+      "father_ahnentafel": 106,
+      "mother_ahnentafel": 107
+    },
+    {
+      "ahnentafel": 106,
+      "generation": 6,
+      "relationship_to_matthew": "4x great-grandfather",
+      "name": "Alexander Campbell Hoobler",
+      "summary": "1828 – 1907",
+      "status": "mom_record_book",
+      "facts": [
+        "Born Feb 13, 1828 in Wattsville, Ohio",
+        "Married Caroline Udora Harlan on Jan 5, 1851",
+        "Died Nov 16, 1907 in Ohio"
+      ],
+      "note": "From Mom's book.",
+      "needs_check": false,
+      "father_ahnentafel": 212,
+      "mother_ahnentafel": 213
+    },
+    {
+      "ahnentafel": 212,
+      "generation": 7,
+      "relationship_to_matthew": "5x great-grandfather",
+      "name": "William Addison Hoobler",
+      "summary": "",
+      "status": "mom_record_book",
+      "facts": [],
+      "note": "From a note in the book's margin.",
+      "needs_check": false,
+      "father_ahnentafel": null,
+      "mother_ahnentafel": null
+    },
+    {
+      "ahnentafel": 213,
+      "generation": 7,
+      "relationship_to_matthew": "5x great-grandmother",
+      "name": "Mary Spears",
+      "summary": "",
+      "status": "mom_record_book",
+      "facts": [],
+      "note": "From a note in the book's margin.",
+      "needs_check": false,
+      "father_ahnentafel": null,
+      "mother_ahnentafel": null
+    },
+    {
+      "ahnentafel": 107,
+      "generation": 6,
+      "relationship_to_matthew": "4x great-grandmother",
+      "name": "Caroline Udora Harlan",
+      "summary": "1827 – 1901",
+      "status": "mom_record_book",
+      "facts": [
+        "Born 1827",
+        "Died Mar 20, 1901 in Ohio"
+      ],
+      "note": "From Mom's book.",
+      "needs_check": false,
+      "father_ahnentafel": 214,
+      "mother_ahnentafel": 215
+    },
+    {
+      "ahnentafel": 214,
+      "generation": 7,
+      "relationship_to_matthew": "5x great-grandfather",
+      "name": "Eli T. Harlan",
+      "summary": "m. 1816",
+      "status": "mom_record_book",
+      "facts": [
+        "Married Julia Ann Tarleton on June 13, 1816 in Jefferson County, Ohio"
+      ],
+      "note": "From a note in the book's margin.",
+      "needs_check": false,
+      "father_ahnentafel": null,
+      "mother_ahnentafel": null
+    },
+    {
+      "ahnentafel": 215,
+      "generation": 7,
+      "relationship_to_matthew": "5x great-grandmother",
+      "name": "Julia Ann Tarleton",
+      "summary": "1797 – 1892",
+      "status": "mom_record_book",
+      "facts": [
+        "Born Jan 11, 1797 in Baltimore, Maryland",
+        "Died Jan 21, 1892 in Steubenville, Jefferson County, Ohio"
+      ],
+      "note": "The earliest-born person in the tree, and your 5x great-grandmother.",
+      "needs_check": false,
+      "father_ahnentafel": null,
+      "mother_ahnentafel": null
+    },
+    {
+      "ahnentafel": 27,
+      "generation": 4,
+      "relationship_to_matthew": "2x great-grandmother",
+      "name": "Mary Louesa Williams",
+      "summary": "1885 – 1966",
+      "status": "mom_record_book",
+      "facts": [
+        "Born Apr 8, 1885 in Arthur, Ida County, Iowa",
+        "Died Oct 4, 1966 in Mitchell, Davison County, SD"
+      ],
+      "note": "From Mom's book. Joyce's mother, and Ancestry's missing \"potential mother\".",
+      "needs_check": false,
+      "father_ahnentafel": 54,
+      "mother_ahnentafel": 55
+    },
+    {
+      "ahnentafel": 54,
+      "generation": 5,
+      "relationship_to_matthew": "3x great-grandfather",
+      "name": "Manley Elias Williams",
+      "summary": "1844 – 1932",
+      "status": "mom_record_book",
+      "facts": [
+        "Born Sep 27, 1844 in Oswego County, New York",
+        "Married Aug 17, 1880 in Green Mountain, Marshall County, Iowa",
+        "Died Dec 18, 1932 in White Lake, SD"
+      ],
+      "note": "From Mom's book. His birth year is written over and looks like 1844.",
+      "needs_check": false,
+      "father_ahnentafel": 108,
+      "mother_ahnentafel": 109
+    },
+    {
+      "ahnentafel": 108,
+      "generation": 6,
+      "relationship_to_matthew": "4x great-grandfather",
+      "name": "Darius Williams",
+      "summary": "",
+      "status": "mom_record_book",
+      "facts": [],
+      "note": "From Mom's book.",
+      "needs_check": false,
+      "father_ahnentafel": null,
+      "mother_ahnentafel": null
+    },
+    {
+      "ahnentafel": 109,
+      "generation": 6,
+      "relationship_to_matthew": "4x great-grandmother",
+      "name": "Phebe (or Melvina) Williams",
+      "summary": "",
+      "status": "mom_record_book",
+      "facts": [],
+      "note": "From Mom's book. Nancy wasn't sure of her first name.",
+      "needs_check": false,
+      "father_ahnentafel": null,
+      "mother_ahnentafel": null
+    },
+    {
+      "ahnentafel": 55,
+      "generation": 5,
+      "relationship_to_matthew": "3x great-grandmother",
+      "name": "Louesa Jane Richardson",
+      "summary": "1855 – 1930",
+      "status": "mom_record_book",
+      "facts": [
+        "Born May 14, 1855 in Janesville, Wisconsin",
+        "Died Jun 15, 1930 in White Lake, SD"
+      ],
+      "note": "From Mom's book. \"Louesa\" passed down to her daughter Mary Louesa and her granddaughter Ida Louesa (Joyce).",
+      "needs_check": false,
+      "father_ahnentafel": 110,
+      "mother_ahnentafel": 111
+    },
+    {
+      "ahnentafel": 110,
+      "generation": 6,
+      "relationship_to_matthew": "4x great-grandfather",
+      "name": "Royal Olin Richardson",
+      "summary": "",
+      "status": "mom_record_book",
+      "facts": [],
+      "note": "From Mom's book.",
+      "needs_check": false,
+      "father_ahnentafel": null,
+      "mother_ahnentafel": null
+    },
+    {
+      "ahnentafel": 111,
+      "generation": 6,
+      "relationship_to_matthew": "4x great-grandmother",
+      "name": "Susan Carey",
+      "summary": "",
+      "status": "mom_record_book",
+      "facts": [],
+      "note": "From Mom's book.",
+      "needs_check": false,
+      "father_ahnentafel": null,
+      "mother_ahnentafel": null
+    },
+    {
+      "ahnentafel": 7,
+      "generation": 2,
+      "relationship_to_matthew": "grandmother",
+      "name": "Judy Ann (Wright) Noyes",
+      "summary": "b. 1942, Marquette, MI",
+      "status": "mom_record_book",
+      "facts": [
+        "Born 1942 in Marquette, Michigan",
+        "Married Eugene Noyes on April 14, 1967 in Utica, Michigan",
+        "Teacher and homemaker"
+      ],
+      "note": "Your maternal grandmother.",
+      "needs_check": false,
+      "father_ahnentafel": 14,
+      "mother_ahnentafel": 15
+    },
+    {
+      "ahnentafel": 14,
+      "generation": 3,
+      "relationship_to_matthew": "great-grandfather",
+      "name": "Jesse Lee Wright",
+      "summary": "1907 – 1991",
+      "status": "mom_record_book",
+      "facts": [
+        "Born Oct 24, 1907 in Sayre, Oklahoma",
+        "Married about 1930 in Marquette, Michigan",
+        "Died Apr 14, 1991 in Marquette, Michigan",
+        "Electrician (Wright Electric)"
+      ],
+      "note": "Your Ancestry tree says born 1908, but the book says 1907.",
+      "needs_check": true,
+      "father_ahnentafel": 28,
+      "mother_ahnentafel": 29
+    },
+    {
+      "ahnentafel": 28,
+      "generation": 4,
+      "relationship_to_matthew": "2x great-grandfather",
+      "name": "William Wright",
+      "summary": "b. 1856, Texas",
+      "status": "mom_record_book",
+      "facts": [
+        "Born Oct 16, 1856 in Texas (Burnet, or Cisco in Eastland County)"
+      ],
+      "note": "From Mom's book.",
+      "needs_check": false,
+      "father_ahnentafel": 56,
+      "mother_ahnentafel": 57
+    },
+    {
+      "ahnentafel": 56,
+      "generation": 5,
+      "relationship_to_matthew": "3x great-grandfather",
+      "name": "Robert Adolphus Wright",
+      "summary": "b. 1829",
+      "status": "mom_record_book",
+      "facts": [
+        "Born Mar 12, 1829 in Monroe, Mississippi"
+      ],
+      "note": "From Mom's book.",
+      "needs_check": false,
+      "father_ahnentafel": null,
+      "mother_ahnentafel": null
+    },
+    {
+      "ahnentafel": 57,
+      "generation": 5,
+      "relationship_to_matthew": "3x great-grandmother",
+      "name": "Ann W. Tuton",
+      "summary": "",
+      "status": "mom_record_book",
+      "facts": [],
+      "note": "From Mom's book.",
+      "needs_check": false,
+      "father_ahnentafel": null,
+      "mother_ahnentafel": null
+    },
+    {
+      "ahnentafel": 29,
+      "generation": 4,
+      "relationship_to_matthew": "2x great-grandmother",
+      "name": "Christine Carlson",
+      "summary": "Texas",
+      "status": "mom_record_book",
+      "facts": [
+        "Born in Texas"
+      ],
+      "note": "From Mom's book. Her parents are blank.",
+      "needs_check": false,
+      "father_ahnentafel": null,
+      "mother_ahnentafel": null
+    },
+    {
+      "ahnentafel": 15,
+      "generation": 3,
+      "relationship_to_matthew": "great-grandmother",
+      "name": "Albertha Rose \"Bertha\" (Gauthier) Wright",
+      "summary": "1910 – 1994",
+      "status": "mom_record_book",
+      "facts": [
+        "Born May 30, 1910 in Marquette, Michigan",
+        "Married Jesse Lee Wright about 1930 in Marquette",
+        "Died Oct 16, 1994 in Marquette, Michigan",
+        "Homemaker"
+      ],
+      "note": "Ancestry shows her as \"Bertha R Wright\". Her full maiden name is Albertha Rose Gauthier.",
+      "needs_check": false,
+      "father_ahnentafel": 30,
+      "mother_ahnentafel": 31
+    },
+    {
+      "ahnentafel": 30,
+      "generation": 4,
+      "relationship_to_matthew": "2x great-grandfather",
+      "name": "Julius Gauthier",
+      "summary": "b. abt 1867",
+      "status": "mom_record_book",
+      "facts": [
+        "Born about 1867 in French Canada",
+        "Worked for the railroad",
+        "Married about 1897"
+      ],
+      "note": "From Mom's book. Quebec Catholic records (the Drouin Collection) should have his baptism.",
+      "needs_check": false,
+      "father_ahnentafel": null,
+      "mother_ahnentafel": null
+    },
+    {
+      "ahnentafel": 31,
+      "generation": 4,
+      "relationship_to_matthew": "2x great-grandmother",
+      "name": "Anna (Hannah?) DesJardins",
+      "summary": "b. abt 1875",
+      "status": "mom_record_book",
+      "facts": [
+        "Born about 1875 in French Canada",
+        "Ran a grocery store"
+      ],
+      "note": "From Mom's book. Nancy wasn't sure whether she went by Anna or Hannah.",
+      "needs_check": false,
+      "father_ahnentafel": null,
+      "mother_ahnentafel": null
+    }
+  ],
+  "open_slots": [
+    {
+      "ahnentafel": 37,
+      "relationship_to_matthew": "3x great-grandmother",
+      "note": "Henry's mother: unknown until his parents are confirmed."
+    },
+    {
+      "ahnentafel": 10,
+      "relationship_to_matthew": "great-grandfather",
+      "note": "Roz's father: not in the book. Ask Grandma Roz or her sisters."
+    },
+    {
+      "ahnentafel": 11,
+      "relationship_to_matthew": "great-grandmother",
+      "note": "Roz's mother: not in the book. Ask Grandma Roz or her sisters."
+    }
+  ]
+}

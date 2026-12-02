@@ -1,0 +1,90 @@
+# Watson Family Tree: project brief
+
+## What this project is
+
+A genealogy research and publishing project for **Matt Watson** (Matthew Allen Watson, born 2002, Orlando, FL). It has three goals:
+
+1. **Keep one trustworthy dataset** of Matt's ancestors, with a confidence status and sources for every fact.
+2. **Keep extending and verifying the tree**, especially the open branches listed below.
+3. **Publish it**: an interactive pedigree page (`site/index.html`), plus a GEDCOM export Matt can bring into his Ancestry.com tree.
+
+The project started in a claude.ai chat on 2026-12-02, which used Matt's Ancestry app screenshots, public web records and his mother's handwritten family record book. All of that context is in this folder.
+
+## Folder layout
+
+```
+CLAUDE.md                  this brief
+data/ancestors.json        direct ancestors (54 people), Ahnentafel-numbered: the dataset
+data/relatives.json        aunts, uncles, cousins and siblings from the record book
+docs/research-notes.md     detailed findings, sources, conflicts and the research log. Read this first.
+site/index.html            current interactive pedigree page (self-contained HTML)
+sources/record-book/       13 photos of Nancy N. Watson's "Our Family Tree" book (begun June 11, 2000)
+sources/ancestry-screenshots/  5 screenshots of Matt's Ancestry app tree (the state before this research)
+```
+
+The page is also published as a Claude artifact: https://claude.ai/artifact/VKjghxaa6qeKtNCUaEGsSF
+
+## Key people and sources
+
+- **Nancy Ann (Noyes) Watson**, Matt's mother, compiled the record book. It's the main source for the maternal side and goes back to Julia Ann Tarleton (born 1797, Baltimore). It's strongest for people Nancy knew. Older dates are family tradition, so treat them as good leads.
+- **Matt's Ancestry.com tree** is the working tree he maintains. It has gaps and a few errors (see "Conflicts" in `docs/research-notes.md`).
+- **Ancestry public index pages** (`ancestry.com/genealogy/records/...`) are built from member trees. They're leads, not proof.
+- **Find a Grave and BillionGraves** are good for dates and burials. Their family links are user-contributed.
+
+## Data model (`data/ancestors.json`)
+
+- `ahnentafel`: 1 = Matthew; the father of n is 2n and the mother is 2n+1. `generation` 0 = Matthew.
+- `status` is one of:
+  - `book_and_records_agree`: highest confidence so far
+  - `mom_record_book`: from Nancy's book only
+  - `ancestry_or_public_records_only`
+  - `unconfirmed_lead`: plausible, not proven. Never show it as fact.
+- `needs_check: true` means the sources disagree. See the conflict table in `docs/research-notes.md`.
+- `facts` is a list of display strings and `note` is the reasoning. **Engineering task 1 (below) is to normalize this** into structured fields: given/middle/surname, birth and death dates and places as separate fields, and a `sources[]` list with citations.
+- `open_slots` lists ancestor positions with no name yet.
+
+## Rules for working on this project
+
+1. **Never promote a lead to confirmed without a record**, such as a census, vital record, military record or obituary. When sources disagree, record both versions with their sources. Don't silently pick one.
+2. **Cite everything.** Every new fact gets a source: a URL, a record-book page or a collection name.
+3. **Privacy.** Living people appear by name and relationship only (birth years are OK for Matt's parents and grandparents, who are already in the tree). Don't research living people online. Roz (Jones) Watson's parents may be living, so ask the family instead. Keep this repository private.
+4. **Don't change Matt's Ancestry tree directly.** Produce a change list or a GEDCOM, and he applies the changes himself, or approves each one first.
+5. **Accounts.** Never enter Matt's passwords. Ancestry and FamilySearch need him to sign in himself. Don't bypass CAPTCHAs; MyHeritage shows one.
+6. **Fetching sites.** Plain fetches of Find a Grave, Ancestry and MyHeritage were blocked in the first session. Find a Grave worked through a real browser session (a same-origin `fetch()` of `/memorial/search?...` and `/memorial/<id>`). Web search snippets of Ancestry's public record pages were also useful.
+
+## Where each branch stands (as of 2026-12-02)
+
+| Branch | Status | Furthest back |
+|---|---|---|
+| Noyes (Earl → John William → Strange W.) | Book and records agree | Strange W. Noyes (1840–1911) |
+| Browne and Swanton | Agree on names; dates conflict | Stephen W. Browne (born Ireland, ~1859) |
+| Dunbar, Close, Hoobler, Harlan, Tarleton | Book only | Julia Ann Tarleton (born 1797) |
+| Williams and Richardson | Book only | Darius Williams; Royal Olin Richardson |
+| Wright and Tuton; Carlson | Book only | Robert Adolphus Wright (born 1829, Mississippi) |
+| Gauthier and DesJardins | Book only | Julius Gauthier (born ~1867, French Canada) |
+| Watson (paternal) | Ancestry and records only | John Watson (1884–1954) and Lizzie Russell, Ontario |
+| **Clayton** | **Open question**: possible link to Gen. Henry DeLamar Clayton | Henry D Clayton + Majorie L Lekerd |
+| Jones (Grandma Roz) | Unknown | Ask family |
+
+## Backlog, in priority order
+
+### Research
+1. **Settle the Clayton question** (see section 6 of `docs/research-notes.md`). Prove or rule out that Matt's Henry D Clayton = Henry Delmar Clayton (6 Oct 1898, Barbour County, AL – 27 Sep 1960, Huntersville, NC), and find his parents. The best records are his 1960 NC death certificate, the 1940 census (Henry D, Marjorie and Mary), the 1900 Barbour County census, and Mary D Clayton's marriage to William C Watson (~1944). Also check whether "Lekerd" is a mistranscription.
+2. **Resolve the conflict table** in `docs/research-notes.md`: Charlotte Browne's birth year, Stephen Browne W. vs. L. (and a possible duplicate generation), Anna Swanton's birth year, Jesse Lee Wright 1907 vs. 1908, Charles Nelson Dunbar's death year (1984?), and Arthur W vs. William Arthur Watson.
+3. **Watson in Ontario:** find John and Lizzie Watson with baby William in the 1921 Census of Canada; find William C Watson's US Army WWII records (he was a captain); find his immigration or naturalization record.
+4. **Gauthier and DesJardins:** search the Drouin Collection (Quebec Catholic records) for their ~1897 marriage and baptisms.
+5. **Extend the blank parents:** Strange W. Noyes and Relda Courtney; Christine Carlson; George Taylor Dunbar's parents; Darius Williams; Royal Olin Richardson and Susan Carey.
+
+### Engineering
+1. **Make the dataset the source of truth.** The tree is currently hard-coded inside `site/index.html` (`const tree = P(...)`). Normalize `data/ancestors.json` (structured names, dates, places and sources) and have the page build from it, either with a small build script that inlines the JSON or by fetching it.
+2. **Add a validation script:** flag a parent born less than ~14 years before the child, a death before birth, a missing source, or an `unconfirmed_lead` shown without its label.
+3. **Export GEDCOM 5.5.1** from the dataset so Matt can import it into Ancestry or compare it with his tree. Include sources and notes, and leave out leads unless a flag is set.
+4. **Generate an "Ancestry change list"**: a checklist of the edits Matt should make in the app (renames, added parents, corrected dates), produced from the differences between the dataset and his tree.
+5. **Keep the page design** (see below) when regenerating it.
+
+## Page design notes (`site/index.html`)
+
+- A left-to-right pedigree (Matthew on the left), built as nested flex with CSS connector lines. It scrolls horizontally on phones; Matt mostly views it on an Android phone.
+- Card colors: sage/green = book and records agree; walnut/brown = record book; white = Ancestry or records only; amber dashed = lead; coral "Check" = conflict. Tapping a card opens a sticky detail panel with a Close button.
+- Fonts: Newsreader (headings) and Source Sans 3. Supports light and dark themes. Branch "chips" jump to each line.
+- Sections: summary stats, chart, findings, "The Clayton question", "Also in Mom's book" (relatives), next steps, sources.
