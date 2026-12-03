@@ -85,7 +85,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ibtn:hover{border-color:var(--accent);box-shadow:0 0 0 3px var(--accentbg)}
 .ibtn kbd{font:500 11px "JetBrains Mono",monospace;color:var(--mute);border:1px solid var(--edge2);border-radius:5px;padding:1px 5px}
 @media(max-width:900px){.navlinks{display:none}}
-@media(max-width:600px){.toolbar .zoom{display:none}}
+@media(max-width:600px){.toolbar .zoom .ibtn:not(.fs-toggle){display:none}.fs-toggle .lbl{display:none}}
 #d-name:focus{outline:none}
 @media(max-width:520px){.ibtn .lbl,.ibtn kbd{display:none}.brand small{display:none}}
 
@@ -139,6 +139,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* pedigree */
 .scroll{overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 #ped .scroll{max-height:min(78vh,1100px)}
+@media (hover:hover) and (pointer:fine){#sc{cursor:grab}#sc.drag{cursor:grabbing;user-select:none}#sc.drag .card{pointer-events:none}}
+.hintrow{display:flex;align-items:center;gap:10px;padding:10px 16px 0}.hintrow .hint{padding:0;flex:1}
+.fs-toggle{height:34px;min-width:34px;padding:0 10px}.fs-toggle .fs-out{display:none}
+.panel.fs{position:fixed;inset:0;z-index:45;border-radius:0;border:0;display:flex;flex-direction:column;background:var(--bg);backdrop-filter:none}
+.panel.fs .view:not([hidden]){flex:1;display:flex;flex-direction:column;min-height:0}
+.panel.fs .scroll{max-height:none!important;flex:1;min-height:0}
+.panel.fs #fansvg{max-width:none;width:auto;height:100%;max-height:100%}
+.panel.fs .fs-toggle .fs-in{display:none}.panel.fs .fs-toggle .fs-out{display:inline}
+body.fs-on{overflow:hidden}
+.fs-hint-k{display:none}@media (hover:hover) and (pointer:fine){.fs-hint-k{display:inline}.fs-hint-t{display:none}}
 .chart{padding:18px 20px 26px;width:max-content}
 .node{display:flex;align-items:center}
 .parents{display:flex;flex-direction:column;justify-content:center;margin-left:22px}
@@ -194,7 +204,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tl-dot{position:absolute;top:8px;width:12px;height:12px;border-radius:50%;background:var(--c);transform:translateX(-50%)}
 .tl-era{position:absolute;top:34px;bottom:0;background:var(--accentbg);border-inline:1px dashed color-mix(in srgb,var(--accent) 35%,transparent);pointer-events:none}
 .tl-era span{position:sticky;top:40px;display:block;padding:4px 6px;font:600 10px/1.2 "JetBrains Mono",monospace;color:var(--accent);letter-spacing:.04em;white-space:nowrap}
-.tl-tip{position:fixed;z-index:40;pointer-events:none;padding:8px 11px;border-radius:10px;background:var(--glass2);border:1px solid var(--edge2);box-shadow:var(--shadow);font-size:13px;max-width:280px;backdrop-filter:blur(12px)}
+.tl-tip{position:fixed;z-index:70;pointer-events:none;padding:8px 11px;border-radius:10px;background:var(--glass2);border:1px solid var(--edge2);box-shadow:var(--shadow);font-size:13px;max-width:280px;backdrop-filter:blur(12px)}
 .tl-tip b{display:block}
 .tl-tip span{color:var(--mute);font-family:"JetBrains Mono",monospace;font-size:12px}
 
@@ -383,16 +393,16 @@ footer{padding:30px 0 60px;color:var(--mute);font-size:13px;border-top:1px solid
  <div class="panel">
   <div class="view" id="ped" role="tabpanel" aria-labelledby="t-ped">
    <div class="toolbar"><div class="chips" id="chips" aria-label="Jump to a family line"></div>
-    <div class="zoom"><button class="ibtn" data-z="-1" aria-label="Zoom out">−</button><button class="ibtn" data-z="0" aria-label="Reset zoom"><span class="mono" id="zl" style="font-size:12px">100%</span></button><button class="ibtn" data-z="1" aria-label="Zoom in">+</button></div></div>
-   <p class="hint">Matthew is on the left; parents branch to the right. Swipe or scroll sideways to go further back.</p>
+    <div class="zoom"><button class="ibtn" data-z="-1" aria-label="Zoom out">−</button><button class="ibtn" data-z="0" aria-label="Reset zoom"><span class="mono" id="zl" style="font-size:12px">100%</span></button><button class="ibtn" data-z="1" aria-label="Zoom in">+</button><button class="ibtn fs-toggle" aria-label="Full screen" title="Full screen (F)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path class="fs-in" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fs-out" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span class="lbl fs-lbl">Full screen</span></button></div></div>
+   <p class="hint">Matthew is on the left; parents branch to the right. <span class="fs-hint-k">Scroll the mouse wheel to zoom, and click and drag to move around.</span><span class="fs-hint-t">Swipe sideways to go further back.</span></p>
    <div class="scroll" id="sc"><div class="chart" id="chart"></div></div>
   </div>
   <div class="view" id="fan" role="tabpanel" aria-labelledby="t-fan" hidden>
-   <p class="hint">Each ring is one generation; Dad's side is on the left, Mom's on the right. Hatched segments are leads. Tap a segment for details.</p>
+   <div class="hintrow"><p class="hint">Each ring is one generation; Dad's side is on the left, Mom's on the right. Hatched segments are leads. Tap a segment for details.</p><button class="ibtn fs-toggle" aria-label="Full screen" title="Full screen (F)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path class="fs-in" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fs-out" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span class="lbl fs-lbl">Full screen</span></button></div>
    <div class="scroll"><svg id="fansvg" role="img" aria-label="Fan chart of ten generations"></svg></div>
   </div>
   <div class="view" id="tl" role="tabpanel" aria-labelledby="t-tl" hidden>
-   <p class="hint">Every life on one timeline, grouped by generation. Faded ends mean an approximate date; a dot means only one date is known.</p>
+   <div class="hintrow"><p class="hint">Every life on one timeline, grouped by generation. Faded ends mean an approximate date; a dot means only one date is known.</p><button class="ibtn fs-toggle" aria-label="Full screen" title="Full screen (F)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path class="fs-in" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fs-out" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span class="lbl fs-lbl">Full screen</span></button></div>
    <div class="scroll" id="tlsc"><div class="tl" id="tlc"></div></div>
   </div>
   <div class="view" id="dir" role="tabpanel" aria-labelledby="t-dir" hidden>
@@ -617,8 +627,32 @@ const node=a=>{const p=byA.get(a);const f=p?(p.father_ahnentafel??2*a):null,m=p?
 const chart=$('#chart');chart.innerHTML=node(1);
 chart.addEventListener('click',e=>{const b=e.target.closest('.card');if(b)open(+b.dataset.a)});
 const sc=$('#sc');
-let z=1;const setZ=v=>{z=Math.min(1.4,Math.max(.4,v));chart.style.zoom=z;$('#zl').textContent=Math.round(z*100)+'%'};
-$$('.zoom .ibtn').forEach(b=>b.onclick=()=>{const d=+b.dataset.z;setZ(d?z+d*.15:1)});
+let z=1;
+/* zoom keeping the point under (mx,my) fixed; mx,my are relative to the scroll box */
+const setZ=(v,mx,my)=>{const nz=Math.min(2,Math.max(.25,v));if(mx==null){mx=sc.clientWidth/2;my=sc.clientHeight/2}
+ const cx=(sc.scrollLeft+mx)/z,cy=(sc.scrollTop+my)/z;z=nz;chart.style.zoom=z;$('#zl').textContent=Math.round(z*100)+'%';
+ sc.scrollLeft=cx*z-mx;sc.scrollTop=cy*z-my};
+$$('.zoom .ibtn[data-z]').forEach(b=>b.onclick=()=>{const d=+b.dataset.z;d?setZ(z*(d>0?1.2:1/1.2)):setZ(1)});
+sc.addEventListener('wheel',e=>{if(e.shiftKey)return;e.preventDefault();const r=sc.getBoundingClientRect();
+ const dy=e.deltaMode===1?e.deltaY*16:e.deltaY;setZ(z*Math.exp(-dy*(e.ctrlKey?.01:.0015)),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+/* click and drag to pan (mouse only; touch keeps native scrolling) */
+let dragS=null,moved=false;
+sc.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;dragS={x:e.clientX,y:e.clientY,l:sc.scrollLeft,t:sc.scrollTop,id:e.pointerId};moved=false});
+sc.addEventListener('pointermove',e=>{if(!dragS)return;const dx=e.clientX-dragS.x,dy=e.clientY-dragS.y;
+ if(!moved&&Math.hypot(dx,dy)>4){moved=true;sc.classList.add('drag');try{sc.setPointerCapture(dragS.id)}catch(_){}}
+ if(moved){sc.scrollLeft=dragS.l-dx;sc.scrollTop=dragS.t-dy}});
+const endDrag=()=>{if(!dragS)return;dragS=null;sc.classList.remove('drag');if(moved)setTimeout(()=>moved=false,0)};
+sc.addEventListener('pointerup',endDrag);sc.addEventListener('pointercancel',endDrag);
+sc.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault()}},true);
+/* full screen: the tree panel fills the window; real browser full screen too where allowed */
+const panel=$('#explore .panel');
+const setFS=on=>{panel.classList.toggle('fs',on);document.body.classList.toggle('fs-on',on);
+ $$('.fs-toggle').forEach(b=>{b.setAttribute('aria-label',on?'Exit full screen':'Full screen');b.title=on?'Exit full screen (Esc)':'Full screen (F)';const l=b.querySelector('.fs-lbl');if(l)l.textContent=on?'Exit':'Full screen'});
+ try{if(on&&!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});
+  if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(_){}
+ if(drawn.tl&&!$('#tl').hidden)drawTL();if(on&&!$('#ped').hidden&&z===1)requestAnimationFrame(()=>centerMe(false))};
+$$('.fs-toggle').forEach(b=>b.addEventListener('click',()=>setFS(!panel.classList.contains('fs'))));
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&panel.classList.contains('fs'))setFS(false)});
 const JUMPS=people.filter(p=>p.display&&p.display.chart_anchor).map(p=>[p.name.surname||p.display.chart_anchor,p.display.chart_anchor,p.ahnentafel]);
 $('#chips').innerHTML=`<button class="chip" data-j="__me">Matthew</button>`+JUMPS.map(([t,id])=>`<button class="chip" data-j="${esc(id)}">${esc(t)}</button>`).join('');
 const centerMe=smooth=>{const el=chart.querySelector('.card[data-a="1"]');if(!el||!sc.clientHeight)return;const r=el.getBoundingClientRect(),s=sc.getBoundingClientRect();sc.scrollTo({left:0,top:sc.scrollTop+r.top-s.top-s.height/2+r.height/2,behavior:smooth?'smooth':'auto'})};
@@ -795,7 +829,8 @@ $('#openSearch').onclick=openPal;pal.addEventListener('click',e=>{if(e.target===
 pq.addEventListener('input',runQ);
 pq.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){hi=Math.min(hits.length-1,hi+1);paint();e.preventDefault()}else if(e.key==='ArrowUp'){hi=Math.max(0,hi-1);paint();e.preventDefault()}else if(e.key==='Enter'&&hits[hi]){closePal();open(hits[hi].ahnentafel)}});
 document.addEventListener('keydown',e=>{const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
- if(e.key==='Escape'){if(pal.classList.contains('on'))closePal();else if(cur!=null)close();return}
+ if(e.key==='Escape'){if(pal.classList.contains('on'))closePal();else if(cur!=null)close();else if(panel.classList.contains('fs'))setFS(false);return}
+ if(!typing&&(e.key==='f'||e.key==='F')&&!e.metaKey&&!e.ctrlKey&&!pal.classList.contains('on')&&cur==null){setFS(!panel.classList.contains('fs'));return}
  if(!typing&&(e.key==='/'||(e.key==='k'&&(e.metaKey||e.ctrlKey)))){e.preventDefault();openPal();return}
  if(cur!=null&&!typing&&!pal.classList.contains('on')){const i=people.findIndex(q=>q.ahnentafel===cur);if(e.key==='ArrowRight'&&people[i+1])open(people[i+1].ahnentafel);if(e.key==='ArrowLeft'&&people[i-1])open(people[i-1].ahnentafel)}});
 
