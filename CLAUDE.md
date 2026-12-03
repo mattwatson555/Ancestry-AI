@@ -16,6 +16,9 @@ The project started in a claude.ai chat on 2026-12-02, which used Matt's Ancestr
 CLAUDE.md                  this brief
 data/ancestors.json        direct ancestors (94 people), Ahnentafel-numbered: the dataset
 data/relatives.json        aunts, uncles, cousins and siblings from the record book (inlined into the page)
+data/dna.json              Matt's DNA ethnicity results (16 regions, from his screenshot of 2026-12-03)
+data/origins.json          educated-guess origin per edge ancestor (NOT DNA, NOT proven), with the basis for each
+site/assets/origins-map.json  pre-projected map paths for the Origins section (made by scripts/gen_origins_map.mjs)
 docs/research-notes.md     detailed findings, sources, conflicts and the research log. Read this first.
 site/template.html         page source: design, styles and chart code (edit this, not index.html)
 site/index.html            generated page: template + inlined dataset (self-contained HTML)
@@ -105,5 +108,6 @@ Redesigned 2026-12-03 ("modern, futuristic"; screenshots in `docs/screenshots/`)
 - A full-screen button (or the F key; Esc exits) makes the tree panel fill the window in Pedigree, Fan and Lifespans.
 - Tapping anyone opens a person panel (side drawer on desktop, bottom sheet on phones): status and confidence meter, highlights (`display.facts`), life-events timeline with per-event sources and alternatives, parents/spouse/child links, "how you connect" path, research note, name variations, full source list, prev/next. Deep links: `#person-<ahnentafel>`. Search: `/` or Ctrl+K.
 - Insights: coverage by generation and birthplace breakdown, computed from the data.
+- Origins section: Matt's DNA results (grouped like his Ancestry screen), a map with a British Isles inset, "Tree guess vs DNA", and an estimate per great-grandparent line. Each person's panel has an "Estimated origin" block tagged "Educated guess · not DNA": edge ancestors use `data/origins.json`, everyone else averages their parents. Keep the guess label wherever estimates appear, and update `origins.json` when a new edge ancestor is added.
 - Static sections in the template: findings, "The Clayton question", next steps, sources. "Also in Mom's book" is built from `data/relatives.json`, which `build_site.py` now inlines too.
 - Matt mostly views it on an Android phone: check 412px width (no horizontal page scroll) after changes.

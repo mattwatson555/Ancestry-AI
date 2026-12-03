@@ -1,0 +1,110 @@
+{
+  "about": "Matthew's DNA ethnicity estimate: 16 ancestral regions, transcribed from a screenshot of his DNA results page that he shared on 2026-12-03 (results updated October 2026). These are the testing company's statistical estimates, not records.",
+  "updated": "2026-10",
+  "source": "Screenshot of Matthew's DNA ethnicity results, shared 2026-12-03",
+  "groups": {
+    "celtic": "Celtic & Gaelic",
+    "england": "England",
+    "french_canada": "French Canada",
+    "western_europe": "Western Europe",
+    "nordic": "Nordic"
+  },
+  "regions": [
+    {
+      "id": "ulster",
+      "name": "Ulster, Ireland",
+      "group": "celtic",
+      "percent": 18
+    },
+    {
+      "id": "lowlands",
+      "name": "Scottish Lowlands & Central Belt",
+      "group": "celtic",
+      "percent": 10
+    },
+    {
+      "id": "nescot",
+      "name": "North East Scotland",
+      "group": "celtic",
+      "percent": 4
+    },
+    {
+      "id": "swales",
+      "name": "Southern Wales",
+      "group": "celtic",
+      "percent": 2
+    },
+    {
+      "id": "hebrides",
+      "name": "Hebrides & Western Highlands, Scotland",
+      "group": "celtic",
+      "percent": 1
+    },
+    {
+      "id": "seeng",
+      "name": "Southeastern England",
+      "group": "england",
+      "percent": 11
+    },
+    {
+      "id": "emid",
+      "name": "East Midlands & Yorkshire",
+      "group": "england",
+      "percent": 8
+    },
+    {
+      "id": "wmid",
+      "name": "West Midlands",
+      "group": "england",
+      "percent": 8
+    },
+    {
+      "id": "neng",
+      "name": "Northern England",
+      "group": "england",
+      "percent": 5
+    },
+    {
+      "id": "quebec",
+      "name": "Quebec",
+      "group": "french_canada",
+      "percent": 20
+    },
+    {
+      "id": "acadia",
+      "name": "Acadia",
+      "group": "french_canada",
+      "percent": 1
+    },
+    {
+      "id": "swiss",
+      "name": "Switzerland",
+      "group": "western_europe",
+      "percent": 4
+    },
+    {
+      "id": "france",
+      "name": "France",
+      "group": "western_europe",
+      "percent": 3
+    },
+    {
+      "id": "bavaria",
+      "name": "Bavaria & Western Austria",
+      "group": "western_europe",
+      "percent": 2
+    },
+    {
+      "id": "belgium",
+      "name": "Belgium",
+      "group": "western_europe",
+      "percent": 2
+    },
+    {
+      "id": "denmark",
+      "name": "Denmark",
+      "group": "nordic",
+      "percent": 1
+    }
+  ]
+}

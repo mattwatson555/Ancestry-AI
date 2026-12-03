@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build site/index.html from site/template.html, data/ancestors.json and data/relatives.json.
+"""Build site/index.html from site/template.html and the JSON in data/ (plus the origins map).
 
 Both datasets are inlined into the page as a JSON <script> block, so the page
 stays a single self-contained file that works offline and as a Claude artifact.
@@ -20,6 +20,12 @@ TEMPLATE = ROOT / "site" / "template.html"
 OUTPUT = ROOT / "site" / "index.html"
 PLACEHOLDER = "{{ANCESTORS_JSON}}"
 RELATIVES_PLACEHOLDER = "{{RELATIVES_JSON}}"
+# Optional extras: placeholder -> file. Each is inlined only if the template uses it.
+EXTRAS = {
+    "{{DNA_JSON}}": ROOT / "data" / "dna.json",
+    "{{ORIGINS_JSON}}": ROOT / "data" / "origins.json",
+    "{{MAP_JSON}}": ROOT / "site" / "assets" / "origins-map.json",
+}
 
 
 def inline_json(data):
@@ -65,6 +71,10 @@ def build():
     if RELATIVES_PLACEHOLDER in template:
         relatives = json.loads(RELATIVES.read_text(encoding="utf-8")) if RELATIVES.exists() else None
         html = html.replace(RELATIVES_PLACEHOLDER, inline_json(relatives))
+    for ph, path in EXTRAS.items():
+        if ph in template:
+            extra = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+            html = html.replace(ph, inline_json(extra))
     return html
 
 

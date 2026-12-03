@@ -28,6 +28,8 @@
  --chk:#e11d48;--chkbg:rgb(225 29 72/.08);
  --shadow:0 1px 2px rgb(15 23 42/.06),0 8px 28px rgb(15 23 42/.08);
  --aur1:rgb(14 165 233/.14);--aur2:rgb(139 92 246/.12);--aur3:rgb(16 185 129/.08);
+ --o-celtic:#257de0;--o-england:#f47230;--o-french_canada:#00b894;--o-western_europe:#f2a600;--o-nordic:#ee7fac;--o-unknown:#a3acbb;
+ --map-land:#dde3ee;--map-b:#f4f6fb;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){
  color-scheme:dark;
@@ -42,6 +44,8 @@
  --chk:#fb7185;--chkbg:rgb(251 113 133/.1);
  --shadow:0 1px 0 rgb(255 255 255/.04) inset,0 10px 40px rgb(0 0 0/.45);
  --aur1:rgb(34 211 238/.16);--aur2:rgb(139 92 246/.18);--aur3:rgb(52 211 153/.07);
+ --o-celtic:#338ced;--o-england:#e76624;--o-french_canada:#00a888;--o-western_europe:#d28e05;--o-nordic:#e24d8b;--o-unknown:#4b5466;
+ --map-land:rgb(148 163 184/.14);--map-b:rgb(6 9 18/.85);
 }}
 :root[data-theme=dark]{
  color-scheme:dark;
@@ -56,6 +60,8 @@
  --chk:#fb7185;--chkbg:rgb(251 113 133/.1);
  --shadow:0 1px 0 rgb(255 255 255/.04) inset,0 10px 40px rgb(0 0 0/.45);
  --aur1:rgb(34 211 238/.16);--aur2:rgb(139 92 246/.18);--aur3:rgb(52 211 153/.07);
+ --o-celtic:#338ced;--o-england:#e76624;--o-french_canada:#00a888;--o-western_europe:#d28e05;--o-nordic:#e24d8b;--o-unknown:#4b5466;
+ --map-land:rgb(148 163 184/.14);--map-b:rgb(6 9 18/.85);
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -241,6 +247,53 @@ select.field{flex:0 1 auto;color:var(--ink);font:inherit;font-size:14px;appearan
 .orow .v{font-family:"JetBrains Mono",monospace;color:var(--ink2);text-align:right}
 .orow .k{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink2)}
 
+/* origins */
+.og{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:14px;margin-top:14px}
+.og2{margin-top:14px}.ocol{display:grid;gap:14px;align-content:start}
+#lines{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));column-gap:36px}#lines .olgd{grid-column:1/-1}
+@media(max-width:960px){.og{grid-template-columns:1fr}}
+.og .panel,.og2 .panel{padding:20px}
+.og h3,.og2 h3{font-size:18px;margin-bottom:4px}
+.og .sub,.og2 .sub{font-size:13px;color:var(--mute);margin:0 0 14px}
+.est-tag{display:inline-flex;align-items:center;gap:6px;font:600 10.5px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--lead);background:var(--leadbg);border:1px dashed color-mix(in srgb,var(--lead) 55%,transparent);padding:5px 8px;border-radius:999px;vertical-align:middle}
+.dna-tag{display:inline-flex;align-items:center;gap:6px;font:600 10.5px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ok);background:var(--okbg);padding:5px 8px;border-radius:999px;vertical-align:middle}
+.stack{display:flex;gap:2px;height:14px;border-radius:7px;overflow:hidden;background:var(--grid)}
+.stack i{height:100%;display:block}
+.stack.sm{height:10px;border-radius:5px}
+.stack i.u{background:repeating-linear-gradient(135deg,var(--o-unknown) 0 3px,transparent 3px 6px)!important;box-shadow:inset 0 0 0 1px var(--o-unknown)}
+.dgrp{margin-top:18px}
+.dgrp .gh{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;font-family:"Space Grotesk",sans-serif}
+.dgrp .gh .v{margin-left:auto;font:600 14px "JetBrains Mono",monospace}
+.drow{display:grid;grid-template-columns:minmax(0,1fr) minmax(60px,110px) 38px;gap:10px;align-items:center;font-size:13px;color:var(--ink2);padding:4px 0 4px 22px}
+.drow .k{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drow .b{height:6px;border-radius:3px;background:var(--grid);overflow:hidden}.drow .b i{display:block;height:100%;border-radius:3px}
+.drow .v,.cmp .v{font-family:"JetBrains Mono",monospace;text-align:right;color:var(--ink2)}
+.mapwrap{position:relative;border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 50% 40%,var(--accentbg),transparent 70%)}
+.mapwrap svg{display:block;width:100%;height:auto}
+.map-land{fill:var(--map-land)}.map-b{fill:none;stroke:var(--map-b);stroke-width:.7;stroke-linejoin:round}
+.map-lbl{font:600 13px "Inter",sans-serif;fill:var(--ink)}.map-lbl tspan.p{font-family:"JetBrains Mono",monospace;fill:var(--ink2)}
+.map-box{fill:none;stroke:var(--ink2);stroke-dasharray:4 4;stroke-width:1.2;opacity:.7}
+.inset{position:absolute;left:31%;top:4%;width:33%;border:1px solid var(--edge2);border-radius:12px;background:var(--glass2);box-shadow:var(--shadow);overflow:hidden}
+.inset .cap{position:absolute;left:10px;top:8px;font:600 10px/1 "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.inset .map-lbl{font-size:12px}
+@media(max-width:700px){.inset{position:relative;left:auto;top:auto;width:min(100%,300px);margin:12px auto 0}.mmain .map-lbl{display:none}}
+.cmp{display:grid;grid-template-columns:minmax(0,130px) 1fr 92px;gap:6px 12px;align-items:center;font-size:13px;margin-top:10px}
+.cmp .k{display:flex;align-items:center;gap:8px;color:var(--ink2);white-space:nowrap;overflow:hidden}
+.cmp .bars{display:grid;gap:3px}
+.cmp .bars span{display:block;height:7px;border-radius:0 4px 4px 0}
+.cmp .bars .t{opacity:.9;background-image:repeating-linear-gradient(135deg,rgb(255 255 255/.45) 0 2px,transparent 2px 5px)}
+.cmp .v{font-size:12px;line-height:1.35}
+.lrow{display:grid;grid-template-columns:minmax(0,150px) 1fr;gap:12px;align-items:center;padding:7px 0;font-size:13px;border-bottom:1px solid var(--edge)}
+.lrow:nth-last-child(2){border-bottom:0}
+.lrow .k b{display:block;font-weight:600;color:var(--ink)}.lrow .k span{color:var(--mute);font-size:12px}
+.lrow button{all:unset;cursor:pointer;display:block}.lrow button:hover b{color:var(--accent)}
+.olgd{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:12.5px;color:var(--ink2)}
+.olgd span{display:inline-flex;align-items:center;gap:6px}
+.olgd .sw.u{background:repeating-linear-gradient(135deg,var(--o-unknown) 0 2px,transparent 2px 4px);box-shadow:inset 0 0 0 1px var(--o-unknown)}
+.o-basis{font-size:13.5px;color:var(--ink2);margin-top:10px}
+.cav{margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--leadbg);border:1px dashed color-mix(in srgb,var(--lead) 45%,transparent);font-size:14px;color:var(--ink2)}
+.cav b{color:var(--ink)}
+
 /* drawer */
 .scrim{position:fixed;inset:0;z-index:48;background:rgb(2 6 23/.42);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .2s}
 .scrim.on{opacity:1;pointer-events:auto}
@@ -365,7 +418,7 @@ footer{padding:30px 0 60px;color:var(--mute);font-size:13px;border-top:1px solid
   <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--accent2)"/></linearGradient></defs><circle cx="6" cy="16" r="3.2" fill="url(#lg)"/><circle cx="17" cy="8" r="2.6" fill="url(#lg)"/><circle cx="17" cy="24" r="2.6" fill="url(#lg)"/><circle cx="27" cy="4" r="2" fill="url(#lg)"/><circle cx="27" cy="12" r="2" fill="url(#lg)"/><circle cx="27" cy="20" r="2" fill="url(#lg)"/><circle cx="27" cy="28" r="2" fill="url(#lg)"/><path d="M9 16h3v-8h3M12 16v8h3M19.5 8h3v-4h2.5M22.5 8v4h2.5M19.5 24h3v-4h2.5M22.5 24v4h2.5" fill="none" stroke="url(#lg)" stroke-width="1.4"/></svg>
   <span>Watson Lineage <small>· research archive</small></span>
  </a>
- <nav class="navlinks" aria-label="Sections"><a href="#explore">Explore</a><a href="#insights">Insights</a><a href="#findings">Findings</a><a href="#clayton-question">Clayton</a><a href="#steps">Next steps</a><a href="#sources">Sources</a></nav>
+ <nav class="navlinks" aria-label="Sections"><a href="#explore">Explore</a><a href="#insights">Insights</a><a href="#origins">Origins</a><a href="#findings">Findings</a><a href="#clayton-question">Clayton</a><a href="#steps">Next steps</a><a href="#sources">Sources</a></nav>
  <button class="ibtn" id="openSearch" aria-label="Search people"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="lbl">Search</span><kbd>/</kbd></button>
  <button class="ibtn" id="theme" aria-label="Switch light or dark theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
 </div></header>
@@ -423,6 +476,20 @@ footer{padding:30px 0 60px;color:var(--mute);font-size:13px;border-top:1px solid
   <div class="panel"><h3>Coverage by generation</h3><p class="sub">Named ancestors out of everyone possible in that generation, coloured by confidence.</p><div id="cov"></div></div>
   <div class="panel"><h3>Where they were born</h3><p class="sub">Birthplaces by state, province or country, for everyone with a recorded place.</p><div id="orig"></div></div>
  </div>
+</div></section>
+<section class="sec" id="origins" style="padding-top:10px"><div class="wrap">
+ <div class="sec-h"><div><div class="eyebrow">Origins</div><h2>Where the family came from</h2><p class="note" style="margin:8px 0 0">Your DNA results next to what the tree suggests. The DNA side is your real test result. The tree side is an <b>educated guess</b> worked out from birthplaces, records and surnames, not from DNA.</p></div></div>
+ <div class="og">
+  <div class="panel"><h3>Your DNA results <span class="dna-tag">DNA test</span></h3><p class="sub" id="dna-sub"></p><div id="dna"></div></div>
+  <div class="ocol">
+   <div class="panel"><h3>Ancestral regions</h3><p class="sub">Bubble size is your DNA percentage for each region. The British Isles are enlarged.</p><div class="mapwrap" id="map"></div><div class="olgd" id="map-lg"></div></div>
+   <div class="panel"><h3>Tree guess vs DNA</h3><p class="sub">How the tree's educated guess for you compares with your DNA. Solid bars are DNA; striped bars are the tree guess.</p><div id="cmp"></div></div>
+  </div>
+ </div>
+ <div class="og2">
+  <div class="panel"><h3>By family line <span class="est-tag">Educated guess</span></h3><p class="sub">Each great-grandparent line's estimated origin. Tap one to open that person.</p><div id="lines"></div></div>
+ </div>
+ <div class="cav" id="cav"></div>
 </div></section>
 <section class="sec" id="findings"><div class="wrap">
 <div class="eyebrow">Research log</div>
@@ -555,6 +622,9 @@ footer{padding:30px 0 60px;color:var(--mute);font-size:13px;border-top:1px solid
 
 <script id="ancestors-data" type="application/json">{{ANCESTORS_JSON}}</script>
 <script id="relatives-data" type="application/json">{{RELATIVES_JSON}}</script>
+<script id="dna-data" type="application/json">{{DNA_JSON}}</script>
+<script id="origins-data" type="application/json">{{ORIGINS_JSON}}</script>
+<script id="map-data" type="application/json">{{MAP_JSON}}</script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -753,6 +823,63 @@ $('#grid').addEventListener('click',e=>{const b=e.target.closest('.tile');if(b)o
  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));const mx=top[0]?top[0][1]:1;const shown=top.slice(0,12),rest=top.slice(12).reduce((s,[,n])=>s+n,0);
  $('#orig').innerHTML=shown.map(([k,n])=>`<div class="orow" title="${esc(k)}: ${n}"><span class="k">${esc(k)}</span><span><i class="bar" style="display:block;width:${100*n/mx}%"></i></span><span class="v">${n}</span></div>`).join('')+(rest?`<div class="orow"><span class="k" style="color:var(--mute)">${top.length-12} other places</span><span></span><span class="v">${rest}</span></div>`:'')}
 
+/* ---------- origins: DNA results and educated-guess estimates ---------- */
+const parseJ=id=>{try{return JSON.parse($(id).textContent||'null')}catch(e){return null}};
+const DNA=parseJ('#dna-data'),OR=parseJ('#origins-data'),MAP=parseJ('#map-data');
+const OG=['celtic','england','french_canada','western_europe','nordic'];
+const OGN={...((DNA&&DNA.groups)||{}),...((OR&&OR.groups)||{}),unknown:'Not known yet'};
+const oc=g=>`var(--o-${g})`;
+const ESTC=new Map();
+const est=a=>{if(ESTC.has(a))return ESTC.get(a);
+ const own=OR&&OR.estimates[a],ownMix=own&&own.mix?own.mix:null;
+ const pf=byA.has(2*a),pm=byA.has(2*a+1);let r;
+ if(!pf&&!pm)r=ownMix?{...ownMix}:{unknown:1};
+ else{const A=pf?est(2*a):(ownMix||{unknown:1}),B=pm?est(2*a+1):(ownMix||{unknown:1});r={};
+  for(const k of new Set([...Object.keys(A),...Object.keys(B)]))r[k]=((A[k]||0)+(B[k]||0))/2}
+ ESTC.set(a,r);return r};
+const estOf=a=>byA.has(a)?est(a):{unknown:1};
+const mixKeys=m=>[...OG,'unknown'].filter(k=>(m[k]||0)>0.004);
+const pct=v=>Math.round(v*100);
+const stackHTML=(m,cls='')=>`<div class="stack ${cls}" role="img" aria-label="${esc(mixKeys(m).map(k=>OGN[k]+' '+pct(m[k])+'%').join(', '))}">${mixKeys(m).map(k=>`<i class="${k==='unknown'?'u':''}" style="width:${100*m[k]}%;background:${oc(k)}" title="${esc(OGN[k])}: ${pct(m[k])}%"></i>`).join('')}</div>`;
+const legendHTML=m=>`<div class="olgd">${mixKeys(m).map(k=>`<span><i class="sw ${k==='unknown'?'u':''}" style="${k==='unknown'?'':'background:'+oc(k)}"></i>${esc(OGN[k])} <span class="mono" style="color:var(--mute)">~${pct(m[k])}%</span></span>`).join('')}</div>`;
+const originHTML=a=>{if(!OR||!byA.has(a))return'';const m=est(a),own=OR.estimates[a];
+ const pf=byA.get(2*a),pm=byA.get(2*a+1);
+ let basis=own&&own.basis?esc(own.basis):'';
+ if(pf||pm){const ps=[pf,pm].filter(Boolean).map(q=>esc(name(q))).join(' and ');basis=(basis?basis+' ':'')+(pf&&pm?`Averaged from the estimates for ${ps}.`:`Half from ${ps}'s estimate, half from ${own&&own.mix?'the guess above':'unknown'}.`)}
+ if(!basis)basis='No birthplace or record to estimate from yet.';
+ return `<div class="d-sec"><h4>Estimated origin</h4><div style="margin-bottom:10px"><span class="est-tag">Educated guess · not DNA</span></div>${stackHTML(m)}${legendHTML(m)}<p class="o-basis">${basis}</p>${a===1&&DNA?`<p class="o-basis"><a href="#origins" data-close="1" style="color:var(--accent)">Compare with your real DNA results →</a></p>`:''}</div>`};
+if(DNA&&OR&&MAP){
+ const tot=g=>DNA.regions.filter(r=>r.group===g).reduce((s,r)=>s+r.percent,0);
+ const dm={};for(const g of OG)dm[g]=tot(g)/100;
+ $('#dna-sub').textContent=`${DNA.regions.length} regions across ${OG.filter(g=>dm[g]>0).length} groups. Updated ${DNA.updated?fmt({date:DNA.updated}):''}.`;
+ const mx=Math.max(...DNA.regions.map(r=>r.percent));
+ $('#dna').innerHTML=stackHTML(dm)+OG.filter(g=>dm[g]>0).map(g=>`<div class="dgrp"><div class="gh"><i class="sw" style="background:${oc(g)}"></i>${esc(OGN[g])}<span class="v">${pct(dm[g])}%</span></div>${DNA.regions.filter(r=>r.group===g).map(r=>`<div class="drow"><span class="k">${esc(r.name)}</span><span class="b"><i style="width:${100*r.percent/mx}%;background:${oc(g)}"></i></span><span class="v">${r.percent}%</span></div>`).join('')}</div>`).join('');
+ /* map */
+ const M=MAP.main,I=MAP.inset,[[bx0,by0],[bx1,by1]]=MAP.insBox;const reg=Object.fromEntries(DNA.regions.map(r=>[r.id,r]));
+ const UK=new Set(DNA.regions.filter(r=>M.pts[r.id]&&M.pts[r.id][0]>=bx0&&M.pts[r.id][0]<=bx1&&M.pts[r.id][1]<=by0&&M.pts[r.id][1]>=by1).map(r=>r.id));
+ const bub=(x,y,r,g,t)=>`<g><title>${esc(t)}</title><circle cx="${x}" cy="${y}" r="${r*1.5}" fill="${oc(g)}" opacity=".16" filter="url(#ogl)"/><circle cx="${x}" cy="${y}" r="${r}" fill="${oc(g)}" fill-opacity=".32" stroke="${oc(g)}" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="2.6" fill="${oc(g)}"/></g>`;
+ const defs=`<defs><filter id="ogl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter></defs>`;
+ const lblPos={quebec:'l',acadia:'b',france:'l',swiss:'b',bavaria:'r',belgium:'t',denmark:'r'};
+ const lbl=(x,y,r,t,p,pos)=>{const o=r+5;const [dx,dy,an]=pos==='l'?[-o,4,'end']:pos==='r'?[o,4,'start']:pos==='t'?[0,-o-2,'middle']:[0,o+12,'middle'];return `<text class="map-lbl" x="${x+dx}" y="${y+dy}" text-anchor="${an}">${esc(t)} <tspan class="p">${p}%</tspan></text>`};
+ let mm='',ml='';for(const r of DNA.regions){const pt=M.pts[r.id];if(!pt||UK.has(r.id))continue;const rad=7+Math.sqrt(r.percent)*5.5;mm+=bub(pt[0],pt[1],rad,r.group,`${r.name}: ${r.percent}%`);ml+=lbl(pt[0],pt[1],rad,r.name.replace(/ &.*/,''),r.percent,lblPos[r.id]||'r')}
+ const ukTot=[...UK].reduce((s,id)=>s+reg[id].percent,0);
+ const box=`<rect class="map-box" x="${bx0}" y="${by1}" width="${bx1-bx0}" height="${by0-by1}" rx="6"/><text class="map-lbl" x="${(bx0+bx1)/2}" y="${by1-8}" text-anchor="middle">British Isles <tspan class="p">${ukTot}%</tspan></text>`;
+ let im='',il='';const ilp={ulster:'b',hebrides:'l',nescot:'r',lowlands:'r',neng:'r',emid:'r',wmid:'l',swales:'l',seeng:'b'};
+ for(const id of UK){const r=reg[id],pt=I.pts[id];const rad=4+Math.sqrt(r.percent)*4.2;im+=bub(pt[0],pt[1],rad,r.group,`${r.name}: ${r.percent}%`);il+=lbl(pt[0],pt[1],rad,r.name.replace(/ &.*| England$/,'').replace('Southeastern','SE England').replace('Northern','N England').replace('North East Scotland','NE Scotland').replace('Southern Wales','S Wales').replace('East Midlands','E Mids').replace('West Midlands','W Midlands').replace(/^Ulster.*/,'Ulster').replace('Scottish Lowlands','Lowlands'),r.percent,ilp[id]||'r')}
+ $('#map').innerHTML=`<svg class="mmain" viewBox="0 0 ${M.w} ${M.h}" role="img" aria-label="Map of your DNA regions in North America and Europe">${defs}<path class="map-land" d="${M.land}"/><path class="map-b" d="${M.borders}"/>${box}${mm}${ml}</svg>
+  <div class="inset"><span class="cap">British Isles</span><svg viewBox="0 0 ${I.w} ${I.h}" role="img" aria-label="Enlarged map of your British Isles regions"><path class="map-land" d="${I.land}"/><path class="map-b" d="${I.borders}"/>${im}${il}</svg></div>`;
+ $('#map-lg').innerHTML=OG.filter(g=>dm[g]>0).map(g=>`<span><i class="sw" style="background:${oc(g)}"></i>${esc(OGN[g])} ${pct(dm[g])}%</span>`).join('');
+ /* tree vs DNA */
+ const me=est(1);
+ $('#cmp').innerHTML=`<div class="cmp">${[...OG,'unknown'].map(g=>{const d=g==='unknown'?null:dm[g],t=me[g]||0;return `<span class="k"><i class="sw ${g==='unknown'?'u':''}" style="${g==='unknown'?'':'background:'+oc(g)}"></i>${esc(OGN[g])}</span><span class="bars">${d!=null?`<span style="width:${100*d}%;background:${oc(g)}" title="DNA ${pct(d)}%"></span>`:'<span></span>'}<span class="t" style="width:${Math.max(100*t,t?1:0)}%;background:${oc(g)}" title="Tree guess ~${pct(t)}%"></span></span><span class="v">${d!=null?`DNA ${pct(d)}%<br>`:''}<span style="color:var(--mute)">Tree ~${pct(t)}%</span></span>`}).join('')}</div>
+  <p class="o-basis">The tree can't account for <b>~${pct(me.unknown||0)}%</b> yet, mostly Grandma Roz's side (her parents aren't known). Filling that in should close most of the gap with your DNA.</p>`;
+ /* by family line */
+ $('#lines').innerHTML=[8,9,10,11,12,13,14,15].map(k=>{const p=byA.get(k),m=estOf(k);const top=mixKeys(m).sort((x,y)=>m[y]-m[x])[0];
+  return `<div class="lrow"><span class="k">${p?`<button data-a="${k}"><b>${esc(lineName(k))} line</b><span>${esc(name(p))}</span></button>`:`<b>${esc(lineName(k))} line</b><span>Not found yet</span>`}</span><span>${stackHTML(m,'sm')}<span style="font-size:12px;color:var(--mute)">${top==='unknown'?'Unknown so far':'Mostly '+esc(OGN[top])}</span></span></div>`}).join('')+`<div class="olgd">${[...OG,'unknown'].map(k=>`<span><i class="sw ${k==='unknown'?'u':''}" style="${k==='unknown'?'':'background:'+oc(k)}"></i>${esc(OGN[k])}</span>`).join('')}</div>`;
+ $('#lines').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(b)open(+b.dataset.a)});
+ $('#cav').innerHTML=`<b>How to read this.</b> ${esc(OR.about)} DNA is inherited at random, so siblings get different mixes and a branch can leave little trace in your results. The tree guess is a rough check, not a test result.`;
+}else $('#origins').hidden=true;
+
 /* ---------- relatives ---------- */
 if(R){const cards=[];for(const ev of R.events||[]){if(ev.type==='marriage')cards.push(`<div class="rel"><div class="n">${esc(ev.people.join(' & '))}</div><div class="r">Your parents</div><div class="d">Married ${esc(fmt({date:ev.date}))}${ev.place?' at '+esc(ev.place):''}${ev.officiant?', by '+esc(ev.officiant):''}</div></div>`)}
  for(const r of R.relatives||[]){const d=[r.notes,r.spouse?'Married '+r.spouse:'',r.children&&r.children.length?'Children: '+r.children.join(', '):''].filter(Boolean).join('. ');
@@ -799,6 +926,7 @@ const personHTML=a=>{const p=byA.get(a);
  h+='</div></div>';
  if(a>1){const chain=[];for(let x=a;x>=1;x>>=1)chain.unshift(x);
   h+=`<div class="d-sec"><h4>How you connect</h4><div class="path">${chain.map((x,i)=>{const q=byA.get(x);const lab=x===1?'You':(q?(q.name.given||name(q)).split(' ')[0]+' '+(q.name.surname||''):'?');return `${i?'<span class="ar">→</span>':''}<button data-go="${x}" class="${x===a?'me':''}" title="${esc(q?name(q):'')}">${esc(lab)}</button>`}).join('')}</div></div>`}
+ h+=originHTML(a);
  if(p.note)h+=`<div class="d-sec"><h4>Research note</h4><div class="note-box">${esc(p.note)}</div></div>`;
  if(n.also_recorded_as&&n.also_recorded_as.length||n.note)h+=`<div class="d-sec"><h4>Name variations</h4><ul class="hl">${(n.also_recorded_as||[]).map(x=>`<li>${esc(x.name)} <span class="srcs" style="display:inline-flex">${(x.sources||[]).map(stag).join('')}</span></li>`).join('')}${n.note?`<li>${esc(n.note)}</li>`:''}</ul></div>`;
  if(p.sources&&p.sources.length)h+=`<div class="d-sec"><h4>Sources · ${p.sources.length}</h4><ul class="slist">${p.sources.map(x=>{const c=CAT[x.source]||{};const href=x.url||(x.image?'../'+x.image:'');
@@ -811,7 +939,7 @@ const open=(a,push=true)=>{if(!byA.has(a)&&!slots.has(a))return;if(drawer.getAtt
  drawer.classList.add('on');drawer.removeAttribute('inert');drawer.setAttribute('aria-hidden','false');scrim.classList.add('on');markSel(a);
  if(push)try{history.replaceState(null,'','#person-'+a)}catch(e){}
  setTimeout(()=>$('#d-name').focus({preventScroll:true}),30)};
-$('#d-body').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)open(+b.dataset.go)});
+$('#d-body').addEventListener('click',e=>{const c=e.target.closest('[data-close]');if(c){close();return}const b=e.target.closest('[data-go]');if(b)open(+b.dataset.go)});
 const close=()=>{drawer.classList.remove('on');drawer.setAttribute('inert','');drawer.setAttribute('aria-hidden','true');scrim.classList.remove('on');markSel(null);cur=null;
  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})};
 $('#d-close').onclick=close;scrim.onclick=close;
