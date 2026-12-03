@@ -15,7 +15,7 @@ The project started in a claude.ai chat on 2026-12-02, which used Matt's Ancestr
 ```
 CLAUDE.md                  this brief
 data/ancestors.json        direct ancestors (94 people), Ahnentafel-numbered: the dataset
-data/relatives.json        aunts, uncles, cousins and siblings from the record book
+data/relatives.json        aunts, uncles, cousins and siblings from the record book (inlined into the page)
 docs/research-notes.md     detailed findings, sources, conflicts and the research log. Read this first.
 site/template.html         page source: design, styles and chart code (edit this, not index.html)
 site/index.html            generated page: template + inlined dataset (self-contained HTML)
@@ -95,9 +95,14 @@ See section 9 of `docs/research-notes.md` for details and sources.
 4. **Generate an "Ancestry change list"**: a checklist of the edits Matt should make in the app (renames, added parents, corrected dates), produced from the differences between the dataset and his tree.
 5. **Keep the page design** (see below) when regenerating it.
 
-## Page design notes (`site/index.html`)
+## Page design notes (`site/template.html` → `site/index.html`)
 
-- A left-to-right pedigree (Matthew on the left), built as nested flex with CSS connector lines. It scrolls horizontally on phones; Matt mostly views it on an Android phone.
-- Card colors: sage/green = book and records agree; walnut/brown = record book; white = Ancestry or records only; amber dashed = lead; coral "Check" = conflict. Tapping a card opens a sticky detail panel with a Close button.
-- Fonts: Newsreader (headings) and Source Sans 3. Supports light and dark themes. Branch "chips" jump to each line.
-- Sections: summary stats, chart, findings, "The Clayton question", "Also in Mom's book" (relatives), next steps, sources.
+Redesigned 2026-12-03 ("modern, futuristic"; screenshots in `docs/screenshots/`).
+
+- Look: dark-first "research instrument" style (deep navy, faint grid, aurora glow, glass panels) with a full light theme and a toggle. Fonts: Space Grotesk (headings), Inter (text), JetBrains Mono (dates and data).
+- Status colours keep their meaning: green = book and records agree; copper = Mom's book; slate = Ancestry or records only; amber dashed/hatched = lead (never shown as fact; the detail panel adds a warning banner); coral "Check" = sources disagree (both versions shown with sources).
+- Four views of the same data: **Pedigree** (left to right, Matthew on the left, nested flex with CSS connectors, branch chips, zoom), **Fan** (SVG, 10 rings), **Lifespans** (timeline grouped by generation, with war-era bands), **People** (searchable, filterable directory by family line and confidence).
+- Tapping anyone opens a person panel (side drawer on desktop, bottom sheet on phones): status and confidence meter, highlights (`display.facts`), life-events timeline with per-event sources and alternatives, parents/spouse/child links, "how you connect" path, research note, name variations, full source list, prev/next. Deep links: `#person-<ahnentafel>`. Search: `/` or Ctrl+K.
+- Insights: coverage by generation and birthplace breakdown, computed from the data.
+- Static sections in the template: findings, "The Clayton question", next steps, sources. "Also in Mom's book" is built from `data/relatives.json`, which `build_site.py` now inlines too.
+- Matt mostly views it on an Android phone: check 412px width (no horizontal page scroll) after changes.

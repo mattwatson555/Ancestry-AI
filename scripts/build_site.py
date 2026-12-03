@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Build site/index.html from site/template.html and data/ancestors.json.
+"""Build site/index.html from site/template.html, data/ancestors.json and data/relatives.json.
 
-The dataset is inlined into the page as a JSON <script> block, so the page
+Both datasets are inlined into the page as a JSON <script> block, so the page
 stays a single self-contained file that works offline and as a Claude artifact.
 
 Usage:
@@ -15,9 +15,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "ancestors.json"
+RELATIVES = ROOT / "data" / "relatives.json"
 TEMPLATE = ROOT / "site" / "template.html"
 OUTPUT = ROOT / "site" / "index.html"
 PLACEHOLDER = "{{ANCESTORS_JSON}}"
+RELATIVES_PLACEHOLDER = "{{RELATIVES_JSON}}"
 
 
 def inline_json(data):
@@ -59,7 +61,11 @@ def build():
     template = TEMPLATE.read_text(encoding="utf-8")
     if template.count(PLACEHOLDER) != 1:
         sys.exit(f"{TEMPLATE} must contain {PLACEHOLDER} exactly once")
-    return template.replace(PLACEHOLDER, inline_json(data))
+    html = template.replace(PLACEHOLDER, inline_json(data))
+    if RELATIVES_PLACEHOLDER in template:
+        relatives = json.loads(RELATIVES.read_text(encoding="utf-8")) if RELATIVES.exists() else None
+        html = html.replace(RELATIVES_PLACEHOLDER, inline_json(relatives))
+    return html
 
 
 def main():
