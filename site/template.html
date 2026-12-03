@@ -294,6 +294,40 @@ select.field{flex:0 1 auto;color:var(--ink);font:inherit;font-size:14px;appearan
 .cav{margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--leadbg);border:1px dashed color-mix(in srgb,var(--lead) 45%,transparent);font-size:14px;color:var(--ink2)}
 .cav b{color:var(--ink)}
 
+/* ask Claude */
+.ask-fab{position:fixed;right:20px;bottom:20px;z-index:44;display:none;align-items:center;gap:9px;height:50px;padding:0 20px 0 16px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 22%,var(--glass2)),color-mix(in srgb,var(--accent2) 22%,var(--glass2)));color:var(--ink);font:600 15px "Space Grotesk",sans-serif;box-shadow:0 0 0 1px var(--edge),0 10px 34px var(--glow);cursor:pointer;backdrop-filter:blur(14px)}
+.ask-fab.on{display:inline-flex}.ask-fab:hover{transform:translateY(-1px)}
+.ask-fab svg{color:var(--accent)}
+.ask{position:fixed;z-index:52;right:20px;bottom:20px;width:min(460px,calc(100vw - 40px));height:min(680px,calc(100dvh - 40px));display:flex;flex-direction:column;border-radius:22px;background:var(--glass2);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);border:1px solid var(--edge2);box-shadow:0 24px 70px rgb(0 0 0/.35),0 0 0 1px var(--edge);opacity:0;transform:translateY(16px) scale(.98);pointer-events:none;transition:opacity .2s,transform .22s cubic-bezier(.2,.8,.2,1)}
+.ask.on{opacity:1;transform:none;pointer-events:auto}
+@media(max-width:700px){.ask{right:0;left:0;bottom:0;width:100%;height:88dvh;border-radius:22px 22px 0 0}.ask-fab{right:16px;bottom:16px}}
+.ask-h{display:flex;align-items:center;gap:12px;padding:16px 16px 12px 20px;border-bottom:1px solid var(--edge)}
+.ask-h .t{flex:1}.ask-h b{display:block;font:600 17px "Space Grotesk",sans-serif}.ask-h .t span{display:block;font-size:12.5px;line-height:1.4;color:var(--mute)}
+.ask-h .orb{width:34px;height:34px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,#fff8,transparent 45%),conic-gradient(from 200deg,var(--accent),var(--accent2),var(--accent));box-shadow:0 0 18px var(--glow)}
+.ask-log{flex:1;overflow:auto;padding:16px 20px;display:flex;flex-direction:column;gap:14px;overscroll-behavior:contain}
+.msg{max-width:92%;font-size:14.5px;line-height:1.55}
+.msg.u{align-self:flex-end;background:var(--accentbg);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);padding:9px 13px;border-radius:16px 16px 4px 16px;white-space:pre-wrap}
+.msg.a{align-self:flex-start;color:var(--ink2)}
+.msg.a p{margin:0 0 8px}.msg.a p:last-child{margin-bottom:0}.msg.a ul{margin:4px 0 8px;padding-left:20px}.msg.a li{margin:3px 0}.msg.a b{color:var(--ink)}
+.msg.a .err{color:var(--chk);font-size:13px;margin-top:6px}
+.msg .thinking{display:inline-flex;gap:5px;align-items:center;color:var(--mute);font-size:13px}
+.msg .thinking i{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 1.2s infinite}.msg .thinking i:nth-child(2){animation-delay:.2s}.msg .thinking i:nth-child(3){animation-delay:.4s}
+@keyframes pulse{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:none}}
+.pchip{display:inline-flex;align-items:center;gap:4px;margin:0 1px;padding:1px 8px;border-radius:999px;border:1px solid var(--edge2);background:var(--glass);color:var(--accent);font:600 12.5px/1.6 "Inter",sans-serif;cursor:pointer;vertical-align:baseline}
+.pchip:hover{border-color:var(--accent)}
+.pchip.s-lead{color:var(--lead);border-style:dashed}
+.ask-intro{color:var(--mute);font-size:14px}.ask-intro b{color:var(--ink)}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sugg button{all:unset;cursor:pointer;font-size:13px;padding:7px 12px;border-radius:12px;border:1px solid var(--edge2);background:var(--glass);color:var(--ink2)}
+.sugg button:hover{border-color:var(--accent);color:var(--ink)}
+.ask-f{display:flex;gap:8px;align-items:flex-end;padding:12px 14px 14px;border-top:1px solid var(--edge)}
+.ask-f textarea{flex:1;resize:none;max-height:140px;min-height:44px;padding:11px 14px;border-radius:14px;border:1px solid var(--edge2);background:var(--glass);color:var(--ink);font:15px/1.4 "Inter",sans-serif;outline:none}
+.ask-f textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accentbg)}
+.ask-f .send{height:44px;width:44px;border-radius:14px;border:0;background:var(--accent);color:var(--bg);display:grid;place-items:center;cursor:pointer;flex:none}
+.ask-f .send:disabled{opacity:.4;cursor:default}
+.ask-note{font-size:11.5px;color:var(--faint);padding:0 16px 10px;text-align:center}
+.d-ask{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);background:var(--accentbg);color:var(--ink);font:600 13.5px "Inter",sans-serif;cursor:pointer}
+
 /* drawer */
 .scrim{position:fixed;inset:0;z-index:48;background:rgb(2 6 23/.42);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .2s}
 .scrim.on{opacity:1;pointer-events:auto}
@@ -611,6 +645,16 @@ footer{padding:30px 0 60px;color:var(--mute);font-size:13px;border-top:1px solid
  <div class="d-body" id="d-body"></div>
 </aside>
 
+<button class="ask-fab" id="ask-fab" aria-label="Ask Claude about your family" aria-controls="ask"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Ask about your family</button>
+<section class="ask" id="ask" role="dialog" aria-modal="false" aria-labelledby="ask-title" aria-hidden="true" inert>
+ <div class="ask-h"><span class="orb" aria-hidden="true"></span><div class="t"><b id="ask-title">Ask about your family</b><span>Answers come from this tree's records and sources</span></div>
+  <button class="ibtn" id="ask-new" aria-label="Start a new conversation" title="New conversation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+  <button class="ibtn" id="ask-x" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <div class="ask-log" id="ask-log" aria-live="polite"></div>
+ <form class="ask-f" id="ask-f"><label class="sr" for="ask-q">Your question</label><textarea id="ask-q" rows="1" placeholder="Ask about anyone in the tree…"></textarea>
+  <button class="send" id="ask-send" type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+ <div class="ask-note">Uses your Claude account. Answers can be wrong: check the sources in each person's panel.</div>
+</section>
 <div class="pal" id="pal" role="dialog" aria-modal="true" aria-label="Search people">
  <div class="pal-box">
   <div class="pal-in"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -912,6 +956,7 @@ const personHTML=a=>{const p=byA.get(a);
  if(s.k==='lead')h+=`<div class="banner lead"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--lead)" stroke-width="2" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><div><b>Unconfirmed lead.</b> Everything below comes from other people's trees and hasn't been checked against a record. Don't add it to the Ancestry tree as fact.</div></div>`;
  if(p.needs_check)h+=`<div class="banner chk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--chk)" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3h.01"/></svg><div><b>Sources disagree.</b> Both versions are shown below with their sources. Neither has been picked as correct.</div></div>`;
  h+=`<div class="meter s-${s.k}"><div class="row"><span style="color:var(--mute)">Confidence</span><b style="color:var(--c)">${esc(s.label)}</b></div><div class="segs">${[1,2,3].map(i=>`<i class="${i<=s.lvl?'on':''}"></i>`).join('')}</div><p>${esc(s.desc)}</p></div>`;
+ h+=`<button class="d-ask" data-ask="${a}" ${window.__askOn?'':'hidden'}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>Ask Claude about ${a===1?'you':esc(p.name.given||name(p))}</button>`;
  if(p.display&&p.display.facts&&p.display.facts.length)h+=`<div class="d-sec"><h4>At a glance</h4><ul class="hl">${p.display.facts.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>`;
  let evs=evHTML('birth','Born',p.birth);
  for(const m of p.marriages||[]){const sp=byA.get(m.spouse_ahnentafel);evs+=evHTML('marriage','Married',{...m,date:m.date,place:m.place},sp?`<div class="p">to <button class="lnk" data-go="${sp.ahnentafel}" style="border:0;background:none;padding:0;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px">${esc(name(sp))}</button></div>`:'')}
@@ -939,7 +984,7 @@ const open=(a,push=true)=>{if(!byA.has(a)&&!slots.has(a))return;if(drawer.getAtt
  drawer.classList.add('on');drawer.removeAttribute('inert');drawer.setAttribute('aria-hidden','false');scrim.classList.add('on');markSel(a);
  if(push)try{history.replaceState(null,'','#person-'+a)}catch(e){}
  setTimeout(()=>$('#d-name').focus({preventScroll:true}),30)};
-$('#d-body').addEventListener('click',e=>{const c=e.target.closest('[data-close]');if(c){close();return}const b=e.target.closest('[data-go]');if(b)open(+b.dataset.go)});
+$('#d-body').addEventListener('click',e=>{const k=e.target.closest('[data-ask]');if(k&&window.__openAsk){const p=byA.get(+k.dataset.ask);window.__openAsk(+k.dataset.ask===1?'Give me a short overview of my family tree.':`Tell me about ${name(p)} [[#${p.ahnentafel}]]: their life, how sure we are, and what to research next.`);return}const c=e.target.closest('[data-close]');if(c){close();return}const b=e.target.closest('[data-go]');if(b)open(+b.dataset.go)});
 const close=()=>{drawer.classList.remove('on');drawer.setAttribute('inert','');drawer.setAttribute('aria-hidden','true');scrim.classList.remove('on');markSel(null);cur=null;
  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})};
 $('#d-close').onclick=close;scrim.onclick=close;
@@ -972,6 +1017,82 @@ new MutationObserver(()=>{if(drawn.fan)drawFan();if(cur!=null)markSel(cur)}).obs
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(drawn.fan)drawFan()});
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(drawn.tl)drawTL()},200)});
 show(['ped','fan','tl','dir'].includes(store.get('wt-view'))?store.get('wt-view'):'ped');
+
+/* ---------- ask Claude: chat grounded in the tree's data ---------- */
+{const fab=$('#ask-fab'),box=$('#ask'),log=$('#ask-log'),q=$('#ask-q'),sendB=$('#ask-send');
+ let sample=null,turns=[],ctl=null,busy=false,ever=false;
+ const ev=(k,e)=>{if(!e)return'';const d=fmt(e),pl=e.place||'';let s=[d,pl].filter(Boolean).join(', ');if(!s)return'';s=`${k} ${s}`;
+  for(const al of e.alternatives||[])s+=` (another source says ${[fmt(al),al.place].filter(Boolean).join(', ')})`;return s};
+ const digest=()=>{const L=[];
+  L.push('STATUS KEY: confirmed = Mom\'s record book and public records agree; book = Mom\'s record book only; records = Ancestry or public records only; LEAD = unconfirmed lead from other people\'s trees, not proven; CHECK = sources disagree.');
+  L.push('TAG KEY: #N is the Ahnentafel number. 1 = Matthew; father of N is 2N, mother is 2N+1.');L.push('');L.push('ANCESTORS:');
+  for(const p of people){const a=p.ahnentafel,s=st(p);
+   const parts=[`#${a} ${name(p)}`,p.relationship_to_matthew,`gen ${gen(a)}`,a>1?side(a):'',gen(a)>=3?lineName(lineKey(a))+' line':'',s.short+(p.needs_check?', CHECK':'')];
+   const evs=[ev('born',p.birth),...(p.marriages||[]).map(m=>{const sp=byA.get(m.spouse_ahnentafel);return ev('married'+(sp?` #${sp.ahnentafel}`:''),m)||(sp?`married #${sp.ahnentafel}`:'')}),ev('died',p.death),ev('buried',p.burial)].filter(Boolean);
+   let t=parts.filter(Boolean).join(' | ');if(evs.length)t+=' | '+evs.join('; ');
+   if(p.occupation)t+=' | occupation: '+p.occupation;if(p.military)t+=' | military: '+p.military;
+   const n=p.name;const aka=[n.nickname&&'called '+n.nickname,n.married_surname&&'married name '+n.married_surname,...(n.also_recorded_as||[]).map(x=>'recorded as '+x.name)].filter(Boolean);if(aka.length)t+=' | '+aka.join(', ');
+   if(p.display&&p.display.facts)t+=' | facts: '+p.display.facts.join('; ');
+   if(p.note)t+=' | note: '+p.note;
+   if(p.candidate_match)t+=' | candidate match (LEAD): '+JSON.stringify(p.candidate_match);
+   if(p.candidates)t+=' | candidates (LEADS): '+JSON.stringify(p.candidates);
+   const src=[...new Set((p.sources||[]).map(x=>SHORT[x.source]||(CAT[x.source]||{}).title||x.source))];if(src.length)t+=' | sources: '+src.join(', ');
+   if(OR&&p.ahnentafel){const m=est(a);t+=' | estimated origin (educated guess, not DNA): '+mixKeys(m).map(k=>`${OGN[k]} ${pct(m[k])}%`).join(', ')}
+   L.push(t)}
+  L.push('');L.push('NOT YET FOUND:');for(const o of D.open_slots||[])L.push(`#${o.ahnentafel} ${o.relationship_to_matthew}: ${o.note||''}`);
+  if(R){L.push('');L.push("OTHER RELATIVES FROM MOM'S BOOK (not direct ancestors; living people, so name and relationship only):");
+   for(const ev2 of R.events||[])L.push(`${ev2.type}: ${(ev2.people||[]).join(' & ')} ${ev2.date||''} ${ev2.place||''}`);
+   for(const r of R.relatives||[])L.push(`${r.name}: ${r.relationship_to_matthew}${r.spouse?', married '+r.spouse:''}${r.children&&r.children.length?', children '+r.children.join(', '):''}${r.notes?'. '+r.notes:''}`)}
+  if(DNA){L.push('');L.push(`MATTHEW'S DNA ETHNICITY RESULTS (real test, ${DNA.updated||''}): `+DNA.regions.map(r=>`${r.name} ${r.percent}% (${OGN[r.group]})`).join('; '))}
+  return L.join('\n')};
+ let RULES=null;
+ const rules=()=>RULES||(RULES=`You are the research assistant built into Matthew Watson's family history page. Matthew (born 2002, Orlando, FL) is the viewer. Talk to him as "you".
+
+Answer ONLY from the family data below. It was compiled from his mother Nancy's handwritten record book, Find a Grave, and Ancestry's public records.
+Rules:
+- Never present a LEAD as fact: say it comes from other people's trees and isn't proven yet. When a person is CHECK, give both versions.
+- Estimated origins are educated guesses from birthplace and surname, not DNA. Only the DNA results section is a real test.
+- If the data doesn't answer the question, say so plainly, and name the record that could (for example a census year, a death certificate, a church register). Don't invent names, dates or places.
+- Living relatives: name and relationship only. Don't speculate about their private lives.
+- Each time you mention someone from ANCESTORS, put their tag right after the name, like: Henry Delamar Clayton [[#18]]. Use only tags that exist below.
+- Keep answers short and friendly: usually under 150 words. Use short paragraphs or "- " bullets and **bold** for key facts. No headings, no tables.
+
+FAMILY DATA:
+${digest()}`);
+ const lim=s=>s.length>8000?s.slice(0,8000):s;
+ const md=t=>{const blocks=esc(t).split(/\n{2,}/);
+  return blocks.map(b=>{const ls=b.split('\n');const fmtL=x=>x.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\s?\[\[#(\d+)\]\]/g,(m,n)=>{const p=byA.get(+n);return p?` <button class="pchip s-${st(p).k}" data-go="${+n}" title="Open ${esc(name(p))}">${esc((p.name.given||name(p)).split(' ')[0])} ↗</button>`:''});
+   if(ls.every(x=>/^\s*[-*•]\s/.test(x)))return `<ul>${ls.map(x=>`<li>${fmtL(x.replace(/^\s*[-*•]\s/,''))}</li>`).join('')}</ul>`;
+   const out=[];let ul=[];for(const x of ls){if(/^\s*[-*•]\s/.test(x))ul.push(`<li>${fmtL(x.replace(/^\s*[-*•]\s/,''))}</li>`);else{if(ul.length){out.push(`<ul>${ul.join('')}</ul>`);ul=[]}out.push(`<p>${fmtL(x)}</p>`)}}
+   if(ul.length)out.push(`<ul>${ul.join('')}</ul>`);return out.join('')}).join('')};
+ const SUG=['Who is the furthest-back ancestor we know?','Who served in a war?','What do we know about the Clayton line?','Which records would best fill the gaps?','How does my DNA compare with the tree?','Who came from Canada?'];
+ const intro=()=>{log.innerHTML=`<div class="ask-intro">Ask anything about the <b>${people.length-1} ancestors</b> in your tree, the relatives in Mom's book, or your DNA results. Answers stick to what the records say and flag anything unproven.<div class="sugg">${SUG.map(s=>`<button type="button">${esc(s)}</button>`).join('')}</div></div>`};
+ const setBusy=b=>{busy=b;sendB.innerHTML=b?'<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>':'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';sendB.setAttribute('aria-label',b?'Stop':'Send')};
+ const errCopy=c=>({not_granted:"Claude wasn't allowed for this page, so the assistant is off for now.",sampling_disabled:"Claude isn't available on this account.",rate_limited:'Too many questions at once. Wait a minute and try again.',session_expired:'Please sign in to Claude again.',refused:'Claude declined that question. Try asking it another way.',prompt_too_large:'That conversation got too long. Start a new one.',empty_completion:'No answer came back. Try rephrasing.'}[c]||'Something went wrong reaching Claude. Try again.');
+ const ask=async text=>{text=String(text||'').trim();if(!text||busy||!sample)return;if(!ever){log.innerHTML='';ever=true}
+  const u=document.createElement('div');u.className='msg u';u.textContent=text.replace(/\s?\[\[#\d+\]\]/g,'');log.append(u);
+  const a=document.createElement('div');a.className='msg a';a.innerHTML='<span class="thinking"><i></i><i></i><i></i>&nbsp;Looking through the records…</span>';log.append(a);log.scrollTop=log.scrollHeight;
+  turns.push({role:'user',content:lim(text)});while(turns.length>12)turns.splice(0,2);
+  ctl=new AbortController();setBusy(true);q.value='';q.style.height='';
+  try{const {text:ans,truncated}=await sample([{role:'user',content:rules()},...turns],{cache:false,signal:ctl.signal,onText:({text})=>{a.innerHTML=md(text);log.scrollTop=log.scrollHeight}});
+   a.innerHTML=md(ans)+(truncated?'<div class="err">The answer was cut short. Ask for less at a time.</div>':'');turns.push({role:'assistant',content:ans})}
+  catch(e){const c=e&&e.code;a.innerHTML=(e&&e.text&&c!=='refused'?md(e.text):'')+(c==='cancelled'?'<div class="err" style="color:var(--mute)">Stopped.</div>':`<div class="err">${esc(errCopy(c))}</div>`);
+   if(e&&e.text&&c!=='refused')turns.push({role:'assistant',content:e.text});else turns.pop();
+   if(c==='not_granted'||c==='sampling_disabled'||c==='not_declared'||c==='capability_disabled'){sample=null;fab.classList.remove('on');$$('.d-ask').forEach(b=>b.hidden=true)}}
+  finally{setBusy(false);ctl=null;log.scrollTop=log.scrollHeight}};
+ const openAsk=(prefill)=>{if(!sample)return;if(cur!=null)close();box.classList.add('on');box.removeAttribute('inert');box.setAttribute('aria-hidden','false');fab.classList.remove('on');if(!ever&&!log.children.length)intro();
+  if(prefill){ask(prefill)}else setTimeout(()=>q.focus(),60)};
+ const closeAsk=()=>{box.classList.remove('on');box.setAttribute('inert','');box.setAttribute('aria-hidden','true');if(sample)fab.classList.add('on')};
+ window.__openAsk=openAsk;
+ fab.onclick=()=>openAsk();$('#ask-x').onclick=closeAsk;
+ $('#ask-new').onclick=()=>{if(ctl)ctl.abort();turns=[];ever=false;intro()};
+ $('#ask-f').addEventListener('submit',e=>{e.preventDefault();if(busy){ctl&&ctl.abort();return}ask(q.value)});
+ q.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();if(!busy)ask(q.value)}if(e.key==='Escape'){e.stopPropagation();closeAsk()}});
+ q.addEventListener('input',()=>{q.style.height='';q.style.height=Math.min(140,q.scrollHeight)+'px'});
+ log.addEventListener('click',e=>{const s=e.target.closest('.sugg button');if(s){ask(s.textContent);return}const g=e.target.closest('[data-go]');if(g){if(matchMedia('(max-width:700px)').matches)closeAsk();open(+g.dataset.go)}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('on')&&cur==null&&!pal.classList.contains('on'))closeAsk()});
+ if(window.claude&&claude.use)claude.use('sample').then(s=>{if(!s)return;sample=s;window.__askOn=1;fab.classList.add('on');$$('.d-ask').forEach(b=>b.hidden=false)}).catch(()=>{});
+}
 const hm=location.hash.match(/^#person-(\d+)$/);if(hm)open(+hm[1],false);
 $('#d-body').setAttribute('tabindex','-1');
 }
