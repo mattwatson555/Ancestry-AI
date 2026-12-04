@@ -100,11 +100,14 @@ See section 9 of `docs/research-notes.md` for details and sources.
 
 ## Page design notes (`site/template.html` → `site/index.html`)
 
+The app is called **Ancestry AI** (renamed 2026-12-04 at Matt's request; the header reads "Ancestry AI · Watson family").
+
 Redesigned 2026-12-03 ("modern, futuristic"; screenshots in `docs/screenshots/`).
 
 - Look: dark-first "research instrument" style (deep navy, faint grid, aurora glow, glass panels) with a full light theme and a toggle. Fonts: Space Grotesk (headings), Inter (text), JetBrains Mono (dates and data).
 - Status colours keep their meaning: green = book and records agree; copper = Mom's book; slate = Ancestry or records only; amber dashed/hatched = lead (never shown as fact; the detail panel adds a warning banner); coral "Check" = sources disagree (both versions shown with sources).
 - Four views of the same data: **Pedigree** (left to right, Matthew on the left, nested flex with CSS connectors, branch chips, zoom buttons, mouse-wheel zoom toward the cursor, click-and-drag panning), **Fan** (SVG, 10 rings), **Lifespans** (timeline grouped by generation, with war-era bands), **People** (searchable, filterable directory by family line and confidence).
+- A "Viewing" picker at the top of the tree panel (and "View …'s ancestry" in a person's panel) re-roots Pedigree, Fan, Lifespans and People on any ancestor who has known parents. Ahnentafel numbers stay global; `ROOT`, `inRoot(a)` and `lgen(a)` handle the re-rooting, and the choice is remembered in localStorage (`wt-root`). Insights and Origins stay about Matthew.
 - A full-screen button (or the F key; Esc exits) makes the tree panel fill the window in Pedigree, Fan and Lifespans.
 - Tapping anyone opens a person panel (side drawer on desktop, bottom sheet on phones): status and confidence meter, highlights (`display.facts`), life-events timeline with per-event sources and alternatives, parents/spouse/child links, "how you connect" path, research note, name variations, full source list, prev/next. Deep links: `#person-<ahnentafel>`. Search: `/` or Ctrl+K.
 - Insights: coverage by generation and birthplace breakdown, computed from the data.
