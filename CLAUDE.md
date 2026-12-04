@@ -15,7 +15,10 @@ The project started in a claude.ai chat on 2026-12-02, which used Matt's Ancestr
 ```
 CLAUDE.md                  this brief
 data/ancestors.json        direct ancestors (94 people), Ahnentafel-numbered: the dataset
-data/relatives.json        aunts, uncles, cousins and siblings from the record book
+data/relatives.json        aunts, uncles, cousins and siblings from the record book (inlined into the page)
+data/dna.json              Matt's DNA ethnicity results (16 regions, from his screenshot of 2026-12-03)
+data/origins.json          educated-guess origin per edge ancestor (NOT DNA, NOT proven), with the basis for each
+site/assets/origins-map.json  pre-projected map paths for the Origins section (made by scripts/gen_origins_map.mjs)
 docs/research-notes.md     detailed findings, sources, conflicts and the research log. Read this first.
 site/template.html         page source: design, styles and chart code (edit this, not index.html)
 site/index.html            generated page: template + inlined dataset (self-contained HTML)
@@ -95,9 +98,21 @@ See section 9 of `docs/research-notes.md` for details and sources.
 4. **Generate an "Ancestry change list"**: a checklist of the edits Matt should make in the app (renames, added parents, corrected dates), produced from the differences between the dataset and his tree.
 5. **Keep the page design** (see below) when regenerating it.
 
-## Page design notes (`site/index.html`)
+## Page design notes (`site/template.html` → `site/index.html`)
 
-- A left-to-right pedigree (Matthew on the left), built as nested flex with CSS connector lines. It scrolls horizontally on phones; Matt mostly views it on an Android phone.
-- Card colors: sage/green = book and records agree; walnut/brown = record book; white = Ancestry or records only; amber dashed = lead; coral "Check" = conflict. Tapping a card opens a sticky detail panel with a Close button.
-- Fonts: Newsreader (headings) and Source Sans 3. Supports light and dark themes. Branch "chips" jump to each line.
-- Sections: summary stats, chart, findings, "The Clayton question", "Also in Mom's book" (relatives), next steps, sources.
+The app is called **Ancestry AI** (renamed 2026-12-04 at Matt's request; the header reads "Ancestry AI · Watson family").
+
+Redesigned 2026-12-03 ("modern, futuristic"; screenshots in `docs/screenshots/`).
+
+- Look: dark-first "research instrument" style (deep navy, faint grid, aurora glow, glass panels) with a full light theme and a toggle. Fonts: Space Grotesk (headings), Inter (text), JetBrains Mono (dates and data).
+- Status colours keep their meaning: green = book and records agree; copper = Mom's book; slate = Ancestry or records only; amber dashed/hatched = lead (never shown as fact; the detail panel adds a warning banner); coral "Check" = sources disagree (both versions shown with sources).
+- Four views of the same data: **Pedigree** (left to right, Matthew on the left, nested flex with CSS connectors, branch chips, zoom buttons, mouse-wheel zoom toward the cursor, click-and-drag panning), **Fan** (SVG, 10 rings), **Lifespans** (timeline grouped by generation, with war-era bands), **People** (searchable, filterable directory by family line and confidence).
+- A "Viewing" picker at the top of the tree panel (and "View …'s ancestry" in a person's panel) re-roots Pedigree, Fan, Lifespans and People on any ancestor who has known parents. Ahnentafel numbers stay global; `ROOT`, `inRoot(a)` and `lgen(a)` handle the re-rooting, and the choice is remembered in localStorage (`wt-root`). Insights and Origins stay about Matthew.
+- **Saved trees** (header tree button): the built-in Watson research tree plus any number of trees Matt starts for other people. A new tree has a name and a starting person; people are added from "+ Add father/mother" cards or the person panel ("Edit details"). Custom trees are saved privately to the viewer's account through the artifact `db` capability (`data/users/<uid>/t_*`, plus `prefs` for the open tree) and mirrored in localStorage (`ai-trees`, `ai-tree`); without db they stay in that browser. A custom tree is converted to the same data shape (`window.__treeToD`) and the app re-boots in place (`window.__boot`, with the pristine `#app` HTML restored and listeners removed). Watson-only sections (findings, Clayton, origins, relatives, next steps, sources) hide in custom trees. Publish with `capabilities: {sample: {}, db: {}, user: {}}`.
+- A full-screen button (or the F key; Esc exits) makes the tree panel fill the window in Pedigree, Fan and Lifespans.
+- Tapping anyone opens a person panel (side drawer on desktop, bottom sheet on phones): status and confidence meter, highlights (`display.facts`), life-events timeline with per-event sources and alternatives, parents/spouse/child links, "how you connect" path, research note, name variations, full source list, prev/next. Deep links: `#person-<ahnentafel>`. Search: `/` or Ctrl+K.
+- Insights: coverage by generation and birthplace breakdown, computed from the data.
+- Origins section: Matt's DNA results (grouped like his Ancestry screen), a map with a British Isles inset, "Tree guess vs DNA", and an estimate per great-grandparent line. Each person's panel has an "Estimated origin" block tagged "Educated guess · not DNA": edge ancestors use `data/origins.json`, everyone else averages their parents. Keep the guess label wherever estimates appear, and update `origins.json` when a new edge ancestor is added.
+- **Ask about your family** (floating button, plus "Ask Claude about …" in each person panel): a chat that uses the artifact `sample` capability, so it only appears when the page is opened as the Claude artifact (published with `capabilities: {sample: {}}`). Each question sends a compact text digest of the whole dataset, relatives and DNA, built in the page, with rules: answer only from the data, never state a lead as fact, origins are guesses, living people by name and relationship only. The model tags people as `[[#N]]`, which the page turns into chips that open that person.
+- Static sections in the template: findings, "The Clayton question", next steps, sources. "Also in Mom's book" is built from `data/relatives.json`, which `build_site.py` now inlines too.
+- Matt mostly views it on an Android phone: check 412px width (no horizontal page scroll) after changes.

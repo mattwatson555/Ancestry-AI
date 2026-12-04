@@ -1,0 +1,304 @@
+{
+  "about": "Educated guesses at where each ancestor's family came from, based on birthplaces, records and surnames. They are NOT DNA results and NOT proven. Ancestors with known parents are estimated as the average of their parents.",
+  "method": "Each ancestor at the edge of the tree gets a guess from birthplace, records and surname. Everyone else is the average of their two parents; a missing parent uses the person's own guess, or counts as unknown.",
+  "groups": {
+    "celtic": "Celtic & Gaelic",
+    "england": "England",
+    "french_canada": "French Canada",
+    "western_europe": "Western Europe",
+    "nordic": "Nordic"
+  },
+  "estimates": {
+    "5": {
+      "mix": null,
+      "basis": "Grandma Roz's parents aren't known yet, so there's nothing to estimate from. Ask the family."
+    },
+    "16": {
+      "mix": {
+        "celtic": 0.5,
+        "england": 0.5
+      },
+      "basis": "Born about 1884, probably in Ontario. Watson is a Scottish and northern English surname, and most Ontario settlers of that era came from Scotland, Ireland or England."
+    },
+    "17": {
+      "mix": {
+        "celtic": 0.5,
+        "england": 0.5
+      },
+      "basis": "Lived in Ontario. Russell is a common Scottish and English surname."
+    },
+    "30": {
+      "mix": {
+        "french_canada": 1
+      },
+      "basis": "Born Jules Gauthier in Saint-Jérôme, Québec (Find a Grave). Gauthier is a French-Canadian family name."
+    },
+    "31": {
+      "mix": {
+        "french_canada": 1
+      },
+      "basis": "Born in Québec. DesJardins is a French-Canadian family name."
+    },
+    "36": {
+      "mix": {
+        "england": 1
+      },
+      "basis": "The Barbour County, Alabama Claytons descend from Thomas Clayton (1755–1820) of Virginia, an English colonial family."
+    },
+    "39": {
+      "mix": {
+        "england": 1
+      },
+      "basis": "Bass is an English surname common in colonial North Carolina."
+    },
+    "49": {
+      "mix": {
+        "celtic": 0.5,
+        "england": 0.5
+      },
+      "basis": "Courtney is an Irish and English surname."
+    },
+    "51": {
+      "mix": {
+        "celtic": 1
+      },
+      "basis": "Her father, William Hutchinson Swanton, was born in Ireland, and Swanton is an Irish (Cork) family name."
+    },
+    "58": {
+      "mix": {
+        "england": 1
+      },
+      "basis": "Born in Alabama; Carlton is an English surname of the colonial South."
+    },
+    "59": {
+      "mix": {
+        "england": 1
+      },
+      "basis": "Turknett is an English surname found in colonial Georgia and Alabama."
+    },
+    "75": {
+      "mix": null,
+      "basis": "Too little is known about this ancestor to guess."
+    },
+    "76": {
+      "mix": {
+        "western_europe": 0.5,
+        "england": 0.5
+      },
+      "basis": "The Icards of Burke and Caldwell counties, North Carolina, are often said to descend from a German immigrant (Eckhardt), but that's unverified."
+    },
+    "77": {
+      "mix": {
+        "celtic": 1
+      },
+      "basis": "Aiken is a Scottish and Ulster-Scots surname."
+    },
+    "97": {
+      "mix": {
+        "england": 1
+      },
+      "basis": "Heustis (Huestis) is a colonial New England family of English origin."
+    },
+    "100": {
+      "mix": {
+        "celtic": 1
+      },
+      "basis": "Born in Ireland, 1817 (members' trees)."
+    },
+    "101": {
+      "mix": {
+        "celtic": 1
+      },
+      "basis": "Wife of the Irish-born William Hutchinson Swanton; Swanton is an Irish family name."
+    },
+    "102": {
+      "mix": {
+        "celtic": 1
+      },
+      "basis": "Born in Ireland about 1820 (Find a Grave)."
+    },
+    "109": {
+      "mix": null,
+      "basis": "Name not known yet."
+    },
+    "110": {
+      "mix": {
+        "england": 1
+      },
+      "basis": "Born in New York in 1828; Richardson is an English surname common in early New England and New York."
+    },
+    "111": {
+      "mix": {
+        "celtic": 0.5,
+        "england": 0.5
+      },
+      "basis": "Carey is an Irish and English surname."
+    },
+    "113": {
+      "mix": {
+        "celtic": 1
+      },
+      "basis": "Murphy is an Irish surname."
+    },
+    "115": {
+      "mix": {
+        "celtic": 0.5,
+        "england": 0.5
+      },
+      "basis": "Edwards is a Welsh and English surname."
+    },
+    "148": {
+      "mix": {
+        "england": 1
+      },
+      "basis": "Jennings is an English surname of the colonial South."
+    },
+    "149": {
+      "mix": {
+        "england": 1
+      },
+      "basis": "Bailey is an English surname."
+    },
+    "192": {
+      "mix": {
+        "england": 1
+      },
+      "basis": "The Noyes family came to Massachusetts from England in the 1630s."
+    },
+    "193": {
+      "mix": {
+        "england": 1
+      },
+      "basis": "Prince is an English surname of colonial New England."
+    },
+    "208": {
+      "mix": {
+        "celtic": 1
+      },
+      "basis": "Dunbar is a Scottish surname; the family came through Pennsylvania, a common Ulster-Scots route."
+    },
+    "209": {
+      "mix": {
+        "england": 1
+      },
+      "basis": "Taylor is an English surname."
+    },
+    "211": {
+      "mix": {
+        "celtic": 1
+      },
+      "basis": "Moffett is a Scottish and Ulster-Scots surname."
+    },
+    "212": {
+      "mix": {
+        "western_europe": 1
+      },
+      "basis": "Born in Berks County, Pennsylvania, a Pennsylvania German area; Hoobler is an anglicized German or Swiss name (Hubler)."
+    },
+    "213": {
+      "mix": {
+        "celtic": 1
+      },
+      "basis": "Born in Pennsylvania; Spears is a Scottish and Ulster-Scots surname."
+    },
+    "214": {
+      "mix": {
+        "england": 1
+      },
+      "basis": "The Harlans were English Quakers who came to Pennsylvania via Ireland."
+    },
+    "228": {
+      "mix": {
+        "england": 1
+      },
+      "basis": "Tuten (Tuton) is an English surname of the colonial Carolinas."
+    },
+    "229": {
+      "mix": {
+        "celtic": 0.5,
+        "england": 0.5
+      },
+      "basis": "Love is a Scottish and English surname."
+    },
+    "420": {
+      "mix": {
+        "western_europe": 1
+      },
+      "basis": "Michael Close was also recorded as Closs, and married Hannah Tschumi; both families look Swiss or German."
+    },
+    "421": {
+      "mix": {
+        "western_europe": 1
+      },
+      "basis": "Tschumi is a Swiss (Bernese) surname."
+    },
+    "430": {
+      "mix": {
+        "england": 1
+      },
+      "basis": "Born in Maryland in 1760; Tarlton is an English surname."
+    },
+    "431": {
+      "mix": {
+        "england": 1
+      },
+      "basis": "Hillman is an English surname."
+    },
+    "433": {
+      "mix": {
+        "england": 1
+      },
+      "basis": "Born in Raynham, Massachusetts, 1747, to a colonial English family."
+    },
+    "434": {
+      "mix": {
+        "england": 1
+      },
+      "basis": "French is an English surname of colonial New England."
+    },
+    "435": {
+      "mix": {
+        "england": 1
+      },
+      "basis": "Carter is an English surname."
+    },
+    "448": {
+      "mix": {
+        "england": 1
+      },
+      "basis": "The Wrights of colonial Cumberland County, Virginia were English."
+    },
+    "449": {
+      "mix": {
+        "celtic": 1
+      },
+      "basis": "McGehee (MacGhee) is a Scottish surname."
+    },
+    "450": {
+      "mix": {
+        "celtic": 1
+      },
+      "basis": "Glenn is a Scottish and Ulster-Scots surname."
+    },
+    "451": {
+      "mix": {
+        "celtic": 0.5,
+        "england": 0.5
+      },
+      "basis": "Harris is a Welsh and English surname."
+    },
+    "864": {
+      "mix": {
+        "england": 0.7,
+        "celtic": 0.3
+      },
+      "basis": "Nathaniel Williams lived in colonial Massachusetts. Williams is Welsh in origin, but colonial New England families were mostly English."
+    },
+    "865": {
+      "mix": {
+        "england": 1
+      },
+      "basis": "The Athertons were an English family of colonial Massachusetts."
+    }
+  }
+}
