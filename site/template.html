@@ -337,6 +337,40 @@ select.field{flex:0 1 auto;color:var(--ink);font:inherit;font-size:14px;appearan
 .ask-note{font-size:11.5px;color:var(--faint);padding:0 16px 10px;text-align:center}
 .d-ask{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);background:var(--accentbg);color:var(--ink);font:600 13.5px "Inter",sans-serif;cursor:pointer}
 
+/* trees and editor dialogs */
+#app [hidden]{display:none!important}
+.tlbl{max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mdl{position:fixed;inset:0;z-index:62;display:none;align-items:flex-start;justify-content:center;padding:8vh 16px 16px;background:rgb(2 6 23/.55);backdrop-filter:blur(4px);overflow:auto}
+.mdl.on{display:flex}
+.mdl-card{width:min(560px,100%);border-radius:20px;background:var(--glass2);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);border:1px solid var(--edge2);box-shadow:0 30px 80px rgb(0 0 0/.4);display:flex;flex-direction:column;max-height:calc(100dvh - 10vh - 16px)}
+.mdl-h{display:flex;align-items:flex-start;gap:12px;padding:18px 18px 12px 22px;border-bottom:1px solid var(--edge)}
+.mdl-h>div{flex:1}.mdl-h b{display:block;font:600 19px "Space Grotesk",sans-serif}.mdl-h span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.mdl-b{padding:16px 22px;overflow:auto;display:grid;gap:12px}
+.mdl-f{display:flex;gap:8px;align-items:center;padding:12px 18px 16px;border-top:1px solid var(--edge)}
+.mdl label{display:grid;gap:5px;font-size:12.5px;font-weight:600;color:var(--ink2)}
+.mdl label.chk{display:flex;align-items:center;gap:8px;font-weight:500;color:var(--mute)}
+.mdl input:not([type=checkbox]),.mdl select,.mdl textarea{width:100%;height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--edge2);background:var(--glass);color:var(--ink);font:15px "Inter",sans-serif;outline:none}
+.mdl textarea{height:auto;padding:10px 12px;resize:vertical}
+.mdl select option{background:var(--bg2);color:var(--ink)}
+.mdl input:focus,.mdl select:focus,.mdl textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accentbg)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.frow{grid-template-columns:1fr}.mdl{padding:0;align-items:flex-end}.mdl-card{border-radius:22px 22px 0 0;max-height:92dvh}}
+.btn{height:40px;padding:0 16px;border-radius:11px;border:1px solid var(--edge2);background:var(--glass);color:var(--ink);font:600 14px "Inter",sans-serif;cursor:pointer}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.btn.danger{color:var(--chk);border-color:color-mix(in srgb,var(--chk) 40%,transparent)}
+.btn:disabled{opacity:.5;cursor:default}
+.mdl-msg{margin:0;font-size:13px;color:var(--mute);min-height:1em}.mdl-msg.err{color:var(--chk)}
+.tlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tlist li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:1px solid var(--edge);background:var(--glass)}
+.tlist li.cur{border-color:var(--accent);background:var(--accentbg)}
+.tlist .ti{flex:1;min-width:0}.tlist .ti b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tlist .ti span{font-size:12.5px;color:var(--mute)}
+.tlist .badge{font:600 10.5px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.tlist .btn{height:34px;padding:0 12px;font-size:13px}
+.nt{border-top:1px dashed var(--edge2);padding-top:14px;display:grid;gap:10px}
+.nt h4{margin:0;font:600 15px "Space Grotesk",sans-serif}
+.store-note{font-size:12px;color:var(--faint)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:70;padding:10px 16px;border-radius:12px;background:var(--glass2);border:1px solid var(--edge2);box-shadow:var(--shadow);font-size:14px}
+
 /* drawer */
 .scrim{position:fixed;inset:0;z-index:48;background:rgb(2 6 23/.42);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .2s}
 .scrim.on{opacity:1;pointer-events:auto}
@@ -455,6 +489,7 @@ footer{padding:30px 0 60px;color:var(--mute);font-size:13px;border-top:1px solid
 </style>
 </head>
 <body>
+<div id="app">
 <a class="sr" href="#explore">Skip to the family tree</a>
 <header class="top"><div class="wrap">
  <a class="brand" href="#top" aria-label="Ancestry AI, back to top">
@@ -462,6 +497,7 @@ footer{padding:30px 0 60px;color:var(--mute);font-size:13px;border-top:1px solid
   <span>Ancestry AI <small>· Watson family</small></span>
  </a>
  <nav class="navlinks" aria-label="Sections"><a href="#explore">Explore</a><a href="#insights">Insights</a><a href="#origins">Origins</a><a href="#findings">Findings</a><a href="#clayton-question">Clayton</a><a href="#steps">Next steps</a><a href="#sources">Sources</a></nav>
+ <button class="ibtn" id="treeBtn" aria-label="Switch family tree"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v6m0 0H6v4m6-4h6v4M4 13h4v4H4zm12 0h4v4h-4zM10 3h4v0"/><circle cx="12" cy="4" r="1.6"/></svg><span class="lbl tlbl" id="treeLbl">Watson family</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
  <button class="ibtn" id="openSearch" aria-label="Search people"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="lbl">Search</span><kbd>/</kbd></button>
  <button class="ibtn" id="theme" aria-label="Switch light or dark theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
 </div></header>
@@ -665,6 +701,31 @@ footer{padding:30px 0 60px;color:var(--mute);font-size:13px;border-top:1px solid
   <button class="send" id="ask-send" type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
  <div class="ask-note">Uses your Claude account. Answers can be wrong: check the sources in each person's panel.</div>
 </section>
+<div class="mdl" id="trees" role="dialog" aria-modal="true" aria-labelledby="trees-t"><div class="mdl-card">
+ <div class="mdl-h"><div><b id="trees-t">Your family trees</b><span>Switch trees, or start a new one for anyone.</span></div><button type="button" class="ibtn" data-x aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <div class="mdl-b"><ul class="tlist" id="tlist"></ul>
+  <form class="nt" id="nt-f"><h4>Start a new tree</h4>
+   <label>Tree name<input name="tname" required maxlength="60" placeholder="e.g. The Garcia family"></label>
+   <div class="frow"><label>Starting person's first names<input name="given" required maxlength="80" placeholder="e.g. Maria Elena"></label><label>Their surname at birth<input name="surname" maxlength="60"></label></div>
+   <div class="frow"><label>Birth year<input name="by" inputmode="numeric" maxlength="4" placeholder="e.g. 1995"></label><label>Birthplace<input name="bp" maxlength="120" placeholder="Town, state or country"></label></div>
+   <p class="mdl-msg" id="nt-msg"></p>
+   <div style="display:flex;justify-content:flex-end"><button class="btn pri" type="submit">Create tree</button></div>
+   <p class="store-note" id="store-note"></p>
+  </form></div></div></div>
+<div class="mdl" id="ed" role="dialog" aria-modal="true" aria-labelledby="ed-t"><form class="mdl-card" id="ed-f">
+ <div class="mdl-h"><div><b id="ed-t">Add a person</b><span id="ed-sub"></span></div><button type="button" class="ibtn" data-x aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <div class="mdl-b">
+  <div class="frow"><label>First and middle names<input name="given" required maxlength="80"></label><label>Surname at birth<input name="surname" maxlength="60"></label></div>
+  <div class="frow"><label>Birth year<input name="by" inputmode="numeric" maxlength="4" placeholder="e.g. 1902"></label><label>Birthplace<input name="bp" maxlength="120" placeholder="Town, state or country"></label></div>
+  <label class="chk"><input type="checkbox" name="babout"> The birth year is approximate</label>
+  <div class="frow"><label>Death year<input name="dy" inputmode="numeric" maxlength="4"></label><label>Place of death<input name="dp" maxlength="120"></label></div>
+  <label>How sure are you?<select name="status"><option value="family">Family knowledge</option><option value="confirmed">Confirmed by a record</option><option value="records">From online records</option><option value="lead">A guess or unproven lead</option></select></label>
+  <label>Source<input name="source" maxlength="200" placeholder="e.g. 1940 census, family Bible, Grandma's memory"></label>
+  <label>Notes<textarea name="note" rows="3" maxlength="2000"></textarea></label>
+  <p class="mdl-msg" id="ed-msg"></p>
+ </div>
+ <div class="mdl-f"><button type="button" class="btn danger" id="ed-del">Remove</button><span style="flex:1"></span><button type="button" class="btn" data-x>Cancel</button><button type="submit" class="btn pri" id="ed-save">Save</button></div>
+</form></div>
 <div class="pal" id="pal" role="dialog" aria-modal="true" aria-label="Search people">
  <div class="pal-box">
   <div class="pal-in"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -674,18 +735,20 @@ footer{padding:30px 0 60px;color:var(--mute);font-size:13px;border-top:1px solid
 </div>
 <div class="tl-tip" id="tip" hidden></div>
 
+</div>
 <script id="ancestors-data" type="application/json">{{ANCESTORS_JSON}}</script>
 <script id="relatives-data" type="application/json">{{RELATIVES_JSON}}</script>
 <script id="dna-data" type="application/json">{{DNA_JSON}}</script>
 <script id="origins-data" type="application/json">{{ORIGINS_JSON}}</script>
 <script id="map-data" type="application/json">{{MAP_JSON}}</script>
 <script>
-{
+window.__boot=function(){
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const D=JSON.parse($('#ancestors-data').textContent);
-const R=JSON.parse($('#relatives-data').textContent||'null');
+const T=window.__TREE||null,CUSTOM=!!T,TID=CUSTOM?T.id:'watson';
+const D=CUSTOM?window.__treeToD(T):JSON.parse($('#ancestors-data').textContent);
+const R=CUSTOM?null:JSON.parse($('#relatives-data').textContent||'null');
 const people=D.people.slice().sort((a,b)=>a.ahnentafel-b.ahnentafel);
 const byA=new Map(people.map(p=>[p.ahnentafel,p]));
 const slots=new Map((D.open_slots||[]).map(o=>[o.ahnentafel,o]));
@@ -698,6 +761,10 @@ const ST={
  mom_record_book:{k:'book',label:"From Mom's book",short:"Mom's book",lvl:2,desc:"From Nancy's record book only. Strongest for people she knew; older dates are family tradition and good leads."},
  ancestry_or_public_records_only:{k:'records',label:'Ancestry or records only',short:'Records',lvl:2,desc:"From Matt's Ancestry tree, Find a Grave or other public records. Not in Mom's book."},
  unconfirmed_lead:{k:'lead',label:'Unconfirmed lead',short:'Lead',lvl:1,desc:"Only found in other people's online trees. Plausible, not proven: don't treat it as fact until a census, vital record or obituary backs it."}};
+if(CUSTOM){ST.book_and_records_agree={...ST.book_and_records_agree,label:'Confirmed by a record',desc:'Backed by a record you checked, such as a certificate, census, gravestone or obituary.'};
+ ST.mom_record_book={...ST.mom_record_book,label:'Family knowledge',short:'Family',desc:'From family memory or papers. Good, but worth backing with a record.'};
+ ST.ancestry_or_public_records_only={...ST.ancestry_or_public_records_only,label:'From online records',desc:'From an index or online record, not yet checked against the original.'};
+ ST.unconfirmed_lead={...ST.unconfirmed_lead,desc:"A guess, or a lead from other people's trees. Not proven yet."}}
 const st=p=>ST[p.status]||ST.ancestry_or_public_records_only;
 const ORDER=['book_and_records_agree','mom_record_book','ancestry_or_public_records_only','unconfirmed_lead'];
 
@@ -714,7 +781,7 @@ const side=a=>a<2?'':((a>>(gen(a)-1))===2?"Dad's side":"Mom's side");
 /* family line = the great-grandparent (generation 3) the person descends through */
 const LINE_FALLBACK={8:'Watson',9:'Clayton',10:'Jones',11:'Jones',12:'Noyes',13:'Dunbar',14:'Wright',15:'Gauthier'};
 const lineKey=a=>gen(a)<3?0:a>>(gen(a)-3);
-const lineName=k=>{if(!k)return'Parents & grandparents';const p=byA.get(k);return (p&&p.name.surname)||LINE_FALLBACK[k]||'Unknown'};
+const lineName=k=>{if(!k)return'Parents & grandparents';const p=byA.get(k);return (p&&p.name.surname)||(CUSTOM?'':LINE_FALLBACK[k])||'Unknown'};
 const stag=id=>`<span class="stag" title="${esc((CAT[id]||{}).title||id)}">${esc(SHORT[id]||(CAT[id]||{}).title||id)}</span>`;
 const SHORT={record_book:"Mom's book",ancestry_tree:"Matt's Ancestry tree",ancestry_index:'Ancestry index',findagrave:'Find a Grave',billiongraves:'BillionGraves',online_trees:'Online trees',tributearchive:'Obituary'};
 const place=p=>(p.birth&&p.birth.place)||(p.death&&p.death.place)||'';
@@ -733,21 +800,29 @@ const earliest=Math.min(...people.map(p=>yr(p.birth)).filter(Boolean));
 const maxGen=Math.max(...people.map(p=>p.generation));
 const checks=people.filter(p=>p.needs_check).length;
 const recordBacked=count('book_and_records_agree')+count('ancestry_or_public_records_only');
-$('#stats').innerHTML=[[named.length,'ancestors named'],[maxGen+1,'generations, Matthew included'],[earliest,'earliest birth year'],[Math.round(100*recordBacked/named.length)+'%','backed by a record'],[count('unconfirmed_lead'),'leads still to prove'],[checks,'facts where sources disagree']]
+$('#stats').innerHTML=[[named.length,'ancestors named'],[maxGen+1,`generations, ${(byA.get(1).name.given||'').split(' ')[0]} included`],[earliest,'earliest birth year'],[Math.round(100*recordBacked/named.length)+'%','backed by a record'],[count('unconfirmed_lead'),'leads still to prove'],[checks,'facts where sources disagree']]
  .map(([b,s])=>`<div class="stat"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
 $('#conf').innerHTML=`<div class="conf-h"><span><b>Confidence across ${named.length} ancestors</b></span><span>Coral ring = sources disagree</span></div>
  <div class="cbar" role="img" aria-label="${ORDER.map(s=>`${ST[s].label}: ${count(s)}`).join(', ')}">${ORDER.map(s=>`<i class="f-${ST[s].k}" style="flex:${count(s)}" title="${esc(ST[s].label)}: ${count(s)}"></i>`).join('')}</div>
  <div class="legend">${ORDER.map(s=>`<span><i class="sw ${ST[s].k}"></i>${esc(ST[s].label)} <b class="mono">${count(s)}</b></span>`).join('')}<span><i class="sw check"></i>Sources disagree <b class="mono">${checks}</b></span></div>`;
 
+/* ---------- tree chrome ---------- */
+$('#treeLbl').textContent=CUSTOM?T.name:'Watson family';
+if(CUSTOM){['findings','clayton-question','steps','sources','origins','relatives'].forEach(id=>{const s=document.getElementById(id);if(s)s.hidden=true});
+ $$('.navlinks a').forEach(x=>{if(/#(findings|clayton-question|steps|sources|origins)$/.test(x.getAttribute('href')))x.hidden=true});
+ const r0=byA.get(1);$('.hero h1').innerHTML=`<span class="grad">${esc(T.name)}</span>`;
+ $('.hero .lede').textContent=`A family tree you're building in Ancestry AI, starting from ${name(r0)}. Tap anyone to see or edit their record. In the pedigree, tap "+ Add father" or "+ Add mother" to grow the tree.`;
+ $('.hero .eyebrow').innerHTML=`Your tree · updated <span id="gen-date">${esc(D.generated?fmt({date:D.generated}):'')}</span>`;
+ $('footer .wrap').textContent='Your own tree in Ancestry AI. Saved privately: only you can see it.'}
 /* ---------- whose tree: the root person ---------- */
-let ROOT=1;{const s=+store.get('wt-root');if(s&&byA.has(s))ROOT=s}
+const RKEY=CUSTOM?'wt-root:'+TID:'wt-root';let ROOT=1;{const s=+store.get(RKEY);if(s&&byA.has(s))ROOT=s}
 const lgen=a=>gen(a)-gen(ROOT);
 const inRoot=a=>{const d=lgen(a);return d>=0&&(a>>d)===ROOT};
 const relTo=a=>{const d=lgen(a),m=a%2===0;if(d<=0)return'';if(d===1)return m?'father':'mother';const b=m?'grandfather':'grandmother';return d===2?b:d===3?'great-'+b:`${d-2}x great-${b}`};
 const firstName=p=>(p.name.given||name(p)).split(' ')[0];
 /* ---------- pedigree ---------- */
 const cardHTML=a=>{const p=byA.get(a);
- if(!p){const o=slots.get(a);return o?`<button class="card s-unknown" data-a="${a}"><span class="n">Not yet found</span><span class="y">${esc(o.relationship_to_matthew||'')}</span></button>`:''}
+ if(!p){const o=slots.get(a);return o?`<button class="card s-unknown" data-a="${a}"><span class="n">${CUSTOM?'+ Add '+(a%2?'mother':'father'):'Not yet found'}</span><span class="y">${CUSTOM?'Tap to add':esc(o.relationship_to_matthew||'')}</span></button>`:''}
  const s=st(p),anc=p.display&&p.display.chart_anchor;
  return `<button class="card s-${s.k}" data-a="${a}"${anc?` id="p-${esc(anc)}"`:''}><span class="n">${esc(name(p))}</span><span class="y">${esc(years(p))}</span><span class="m"><span class="pill s-${s.k}">${esc(s.short)}</span>${p.needs_check?'<span class="pill chk">Check</span>':''}</span></button>`};
 const exists=a=>byA.has(a)||slots.has(a);
@@ -755,7 +830,7 @@ const node=a=>{const p=byA.get(a);const f=p?(p.father_ahnentafel??2*a):null,m=p?
  const kids=[f,m].filter(x=>x&&exists(x));
  return `<div class="node${kids.length?' has':''}">${cardHTML(a)}${kids.length?`<div class="parents">${kids.map(node).join('')}</div>`:''}</div>`};
 const chart=$('#chart');chart.innerHTML=node(ROOT);
-chart.addEventListener('click',e=>{const b=e.target.closest('.card');if(b)open(+b.dataset.a)});
+chart.addEventListener('click',e=>{const b=e.target.closest('.card');if(!b)return;if(CUSTOM&&!byA.has(+b.dataset.a)){window.__editPerson(+b.dataset.a);return}open(+b.dataset.a)});
 const sc=$('#sc');
 let z=1;
 /* zoom keeping the point under (mx,my) fixed; mx,my are relative to the scroll box */
@@ -885,7 +960,7 @@ $('#grid').addEventListener('click',e=>{const b=e.target.closest('.tile');if(b)o
 
 /* ---------- origins: DNA results and educated-guess estimates ---------- */
 const parseJ=id=>{try{return JSON.parse($(id).textContent||'null')}catch(e){return null}};
-const DNA=parseJ('#dna-data'),OR=parseJ('#origins-data'),MAP=parseJ('#map-data');
+const DNA=CUSTOM?null:parseJ('#dna-data'),OR=CUSTOM?null:parseJ('#origins-data'),MAP=CUSTOM?null:parseJ('#map-data');
 const OG=['celtic','england','french_canada','western_europe','nordic'];
 const OGN={...((DNA&&DNA.groups)||{}),...((OR&&OR.groups)||{}),unknown:'Not known yet'};
 const oc=g=>`var(--o-${g})`;
@@ -962,17 +1037,18 @@ const markSel=a=>{$$('.card.sel,.arc.sel,.tl-row.sel').forEach(x=>x.classList.re
 const personHTML=a=>{const p=byA.get(a);
  if(!p){const o=slots.get(a)||{};const child=byA.get(a>>1);
   return `<div class="d-head"><div class="pills"><span class="pill gen">Generation ${gen(a)}</span></div><h2 id="d-name" tabindex="-1">Not yet found</h2><div class="d-rel">${esc(o.relationship_to_matthew||'')}${child?' · parent of '+esc(name(child)):''}</div></div>
-  <div class="d-sec"><h4>What we know</h4><div class="note-box">${esc(o.note||'No research yet.')}</div></div>${child?`<div class="d-sec"><h4>Family</h4><div class="fam">${famBtn(a>>1,'Child in your line',true)}</div></div>`:''}`}
+  ${CUSTOM?`<button class="d-root" data-edit="${a}">+ Add this person</button>`:`<div class="d-sec"><h4>What we know</h4><div class="note-box">${esc(o.note||'No research yet.')}</div></div>`}${child?`<div class="d-sec"><h4>Family</h4><div class="fam">${famBtn(a>>1,'Child in your line',true)}</div></div>`:''}`}
  const s=st(p),n=p.name,b=yr(p.birth),d=yr(p.death),g=gen(a);
  const aka=[n.nickname?`Called "${n.nickname}"`:'',n.married_surname?`Married name ${n.married_surname}`:'',(n.given_alternatives||[]).length?`Also given as ${n.given_alternatives.join(', ')}`:''].filter(Boolean);
  let h=`<div class="d-head s-${s.k}"><div class="pills"><span class="pill s-${s.k}">${esc(s.short)}</span>${p.needs_check?'<span class="pill chk">Sources disagree</span>':''}<span class="pill gen">Generation ${g}</span>${g>=3?`<span class="pill line">${esc(lineName(lineKey(a)))} line</span>`:''}</div>
  <h2 id="d-name" tabindex="-1">${esc(name(p))}</h2>${aka.length?`<div class="aka">${esc(aka.join(' · '))}</div>`:''}
- <div class="d-rel">${a===1?'You':esc(p.relationship_to_matthew.replace(/^./,c=>c.toUpperCase()))}${a>1?' · '+esc(side(a)):''}${ROOT!==1&&a!==ROOT&&inRoot(a)?' · '+esc(relTo(a))+' of '+esc(firstName(byA.get(ROOT))):''}</div>
+ <div class="d-rel">${a===1?(CUSTOM?'Starting person':'You'):esc(p.relationship_to_matthew.replace(/^./,c=>c.toUpperCase()))}${a>1?' · '+esc(side(a)):''}${ROOT!==1&&a!==ROOT&&inRoot(a)?' · '+esc(relTo(a))+' of '+esc(firstName(byA.get(ROOT))):''}</div>
  ${b||d?`<div class="life s-${s.k}"><span>${esc(b?(fuzzy(p.birth)?'c. ':'')+b:'?')}</span><span class="lb"></span><span>${esc(d?(fuzzy(p.death)?'c. ':'')+d:(b&&b>NOW-105?'':'?'))}</span></div><div class="life" style="margin-top:0"><span class="age">${esc(age(p))}</span></div>`:''}</div>`;
  if(s.k==='lead')h+=`<div class="banner lead"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--lead)" stroke-width="2" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><div><b>Unconfirmed lead.</b> Everything below comes from other people's trees and hasn't been checked against a record. Don't add it to the Ancestry tree as fact.</div></div>`;
  if(p.needs_check)h+=`<div class="banner chk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--chk)" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3h.01"/></svg><div><b>Sources disagree.</b> Both versions are shown below with their sources. Neither has been picked as correct.</div></div>`;
  h+=`<div class="meter s-${s.k}"><div class="row"><span style="color:var(--mute)">Confidence</span><b style="color:var(--c)">${esc(s.label)}</b></div><div class="segs">${[1,2,3].map(i=>`<i class="${i<=s.lvl?'on':''}"></i>`).join('')}</div><p>${esc(s.desc)}</p></div>`;
- if(a!==ROOT&&(byA.has(2*a)||byA.has(2*a+1)))h+=`<button class="d-root" data-root="${a}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" aria-hidden="true"><path d="M4 12h5m0-6v12m0-12h5m-5 12h5"/></svg>View ${a===1?'your':esc(firstName(p))+'\'s'} ancestry</button>`;else if(a===ROOT&&a!==1)h+=`<button class="d-root" data-root="1">← Back to your own tree</button>`;
+ if(CUSTOM)h+=`<button class="d-root" data-edit="${a}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Edit details</button>`;
+ if(a!==ROOT&&(byA.has(2*a)||byA.has(2*a+1)))h+=`<button class="d-root" data-root="${a}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" aria-hidden="true"><path d="M4 12h5m0-6v12m0-12h5m-5 12h5"/></svg>View ${a===1&&!CUSTOM?'your':esc(firstName(p))+'\'s'} ancestry</button>`;else if(a===ROOT&&a!==1)h+=`<button class="d-root" data-root="1">← Back to ${CUSTOM?esc(firstName(byA.get(1)))+'\'s':'your own'} tree</button>`;
  h+=`<button class="d-ask" data-ask="${a}" ${window.__askOn?'':'hidden'}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>Ask Claude about ${a===1?'you':esc(p.name.given||name(p))}</button>`;
  if(p.display&&p.display.facts&&p.display.facts.length)h+=`<div class="d-sec"><h4>At a glance</h4><ul class="hl">${p.display.facts.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>`;
  let evs=evHTML('birth','Born',p.birth);
@@ -1001,7 +1077,7 @@ const open=(a,push=true)=>{if(!byA.has(a)&&!slots.has(a))return;if(drawer.getAtt
  drawer.classList.add('on');drawer.removeAttribute('inert');drawer.setAttribute('aria-hidden','false');scrim.classList.add('on');markSel(a);
  if(push)try{history.replaceState(null,'','#person-'+a)}catch(e){}
  setTimeout(()=>$('#d-name').focus({preventScroll:true}),30)};
-$('#d-body').addEventListener('click',e=>{const rt=e.target.closest('[data-root]');if(rt){close();setRoot(+rt.dataset.root,true);return}const k=e.target.closest('[data-ask]');if(k&&window.__openAsk){const p=byA.get(+k.dataset.ask);window.__openAsk(+k.dataset.ask===1?'Give me a short overview of my family tree.':`Tell me about ${name(p)} [[#${p.ahnentafel}]]: their life, how sure we are, and what to research next.`);return}const c=e.target.closest('[data-close]');if(c){close();return}const b=e.target.closest('[data-go]');if(b)open(+b.dataset.go)});
+$('#d-body').addEventListener('click',e=>{const ed=e.target.closest('[data-edit]');if(ed){window.__editPerson(+ed.dataset.edit);return}const rt=e.target.closest('[data-root]');if(rt){close();setRoot(+rt.dataset.root,true);return}const k=e.target.closest('[data-ask]');if(k&&window.__openAsk){const p=byA.get(+k.dataset.ask);window.__openAsk(+k.dataset.ask===1?(CUSTOM?'Give me a short overview of this family tree.':'Give me a short overview of my family tree.'):`Tell me about ${name(p)} [[#${p.ahnentafel}]]: their life, how sure we are, and what to research next.`);return}const c=e.target.closest('[data-close]');if(c){close();return}const b=e.target.closest('[data-go]');if(b)open(+b.dataset.go)});
 const close=()=>{drawer.classList.remove('on');drawer.setAttribute('inert','');drawer.setAttribute('aria-hidden','true');scrim.classList.remove('on');markSel(null);cur=null;
  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})};
 $('#d-close').onclick=close;scrim.onclick=close;
@@ -1027,12 +1103,12 @@ document.addEventListener('keydown',e=>{const typing=/INPUT|TEXTAREA|SELECT/.tes
 /* ---------- root picker ---------- */
 const GL=['You','Parents','Grandparents','Great-grandparents','2x great-grandparents','3x great-grandparents','4x great-grandparents','5x great-grandparents','6x great-grandparents','7x great-grandparents'];
 {const sel=$('#rootSel');let o='';for(let g=0;g<=maxGen;g++){const ps=people.filter(p=>p.generation===g&&(g===0||byA.has(2*p.ahnentafel)||byA.has(2*p.ahnentafel+1)));if(!ps.length)continue;
- o+=`<optgroup label="${esc(GL[g]||'Generation '+g)}">${ps.map(p=>`<option value="${p.ahnentafel}">${esc(p.ahnentafel===1?name(p)+' (you)':name(p))}${yr(p.birth)||yr(p.death)?' · '+esc([yr(p.birth)||'?',yr(p.death)||''].join('–').replace(/–$/,'')):''}</option>`).join('')}</optgroup>`}
+ o+=`<optgroup label="${esc(GL[g]||'Generation '+g)}">${ps.map(p=>`<option value="${p.ahnentafel}">${esc(p.ahnentafel===1?name(p)+(CUSTOM?' (start)':' (you)'):name(p))}${yr(p.birth)||yr(p.death)?' · '+esc([yr(p.birth)||'?',yr(p.death)||''].join('–').replace(/–$/,'')):''}</option>`).join('')}</optgroup>`}
  sel.innerHTML=o;sel.addEventListener('change',()=>setRoot(+sel.value))}
 $('#rootBack').onclick=()=>setRoot(1);
 const rootUI=()=>{const p=byA.get(ROOT),n=people.filter(q=>inRoot(q.ahnentafel)).length-1;$('#rootSel').value=String(ROOT);
- $('#rootInfo').textContent=ROOT===1?`Your own tree · ${n} ancestors`:`${p.relationship_to_matthew.replace(/^./,c=>c.toUpperCase())} · ${n} ancestor${n===1?'':'s'} known`;$('#rootBack').hidden=ROOT===1};
-const setRoot=(a,scroll)=>{if(!byA.has(a))return;ROOT=a;store.set('wt-root',String(a));
+ $('#rootInfo').textContent=ROOT===1?`${CUSTOM?'Whole tree':'Your own tree'} · ${n} ancestor${n===1?'':'s'}`:`${p.relationship_to_matthew.replace(/^./,c=>c.toUpperCase())} · ${n} ancestor${n===1?'':'s'} known`;$('#rootBack').hidden=ROOT===1;$('#rootBack').textContent='← Back to '+firstName(byA.get(1))};
+const setRoot=(a,scroll)=>{if(!byA.has(a))return;ROOT=a;store.set(RKEY,String(a));
  chart.innerHTML=node(ROOT);setZ(1);buildChips();rootUI();
  for(const v of['fan','tl','dir']){if(!$('#'+v).hidden){DRAW[v]();drawn[v]=1}else delete drawn[v]}
  if(!$('#ped').hidden)requestAnimationFrame(()=>centerMe(false));if(cur!=null)markSel(cur);
@@ -1044,8 +1120,9 @@ const show=v=>{$$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v=
  if(DRAW[v]&&!drawn[v]){DRAW[v]();drawn[v]=1}if(v==='ped'&&!drawn.ped){requestAnimationFrame(()=>centerMe(false));drawn.ped=1}store.set('wt-view',v);if(cur!=null)markSel(cur)};
 $$('.tab').forEach(t=>t.onclick=()=>show(t.dataset.v));
 $('.tabs').addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const ts=$$('.tab'),i=ts.indexOf(document.activeElement);if(i<0)return;const n=ts[(i+(e.key==='ArrowRight'?1:ts.length-1))%ts.length];n.focus();show(n.dataset.v)});
-new MutationObserver(()=>{if(drawn.fan)drawFan();if(cur!=null)markSel(cur)}).observe(root,{attributes:true,attributeFilter:['data-theme']});
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(drawn.fan)drawFan()});
+{const mo=new MutationObserver(()=>{if(drawn.fan)drawFan();if(cur!=null)markSel(cur)});mo.observe(root,{attributes:true,attributeFilter:['data-theme']});
+ const mq=matchMedia('(prefers-color-scheme: dark)'),mf=()=>{if(drawn.fan)drawFan()};mq.addEventListener('change',mf);
+ (window.__cleanup=window.__cleanup||[]).push(()=>mo.disconnect(),()=>mq.removeEventListener('change',mf))}
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(drawn.tl)drawTL()},200)});
 show(['ped','fan','tl','dir'].includes(store.get('wt-view'))?store.get('wt-view'):'ped');
 
@@ -1055,7 +1132,7 @@ show(['ped','fan','tl','dir'].includes(store.get('wt-view'))?store.get('wt-view'
  const ev=(k,e)=>{if(!e)return'';const d=fmt(e),pl=e.place||'';let s=[d,pl].filter(Boolean).join(', ');if(!s)return'';s=`${k} ${s}`;
   for(const al of e.alternatives||[])s+=` (another source says ${[fmt(al),al.place].filter(Boolean).join(', ')})`;return s};
  const digest=()=>{const L=[];
-  L.push('STATUS KEY: confirmed = Mom\'s record book and public records agree; book = Mom\'s record book only; records = Ancestry or public records only; LEAD = unconfirmed lead from other people\'s trees, not proven; CHECK = sources disagree.');
+  L.push(CUSTOM?'STATUS KEY: confirmed = backed by a record the viewer checked; family = family knowledge; records = online records; LEAD = a guess or unproven lead; CHECK = sources disagree.':'STATUS KEY: confirmed = Mom\'s record book and public records agree; book = Mom\'s record book only; records = Ancestry or public records only; LEAD = unconfirmed lead from other people\'s trees, not proven; CHECK = sources disagree.');
   L.push('TAG KEY: #N is the Ahnentafel number. 1 = Matthew; father of N is 2N, mother is 2N+1.');L.push('');L.push('ANCESTORS:');
   for(const p of people){const a=p.ahnentafel,s=st(p);
    const parts=[`#${a} ${name(p)}`,p.relationship_to_matthew,`gen ${gen(a)}`,a>1?side(a):'',gen(a)>=3?lineName(lineKey(a))+' line':'',s.short+(p.needs_check?', CHECK':'')];
@@ -1077,9 +1154,9 @@ show(['ped','fan','tl','dir'].includes(store.get('wt-view'))?store.get('wt-view'
   if(DNA){L.push('');L.push(`MATTHEW'S DNA ETHNICITY RESULTS (real test, ${DNA.updated||''}): `+DNA.regions.map(r=>`${r.name} ${r.percent}% (${OGN[r.group]})`).join('; '))}
   return L.join('\n')};
  let RULES=null;
- const rules=()=>RULES||(RULES=`You are the research assistant built into Ancestry AI, Matthew Watson's family history app. Matthew (born 2002, Orlando, FL) is the viewer. Talk to him as "you".
+ const rules=()=>RULES||(RULES=`${CUSTOM?`You are the research assistant built into Ancestry AI, a family history app. The viewer is working on a tree called "${T.name}" that they built themselves; #1 is the starting person, ${name(byA.get(1))}. Every fact in it was typed in by the viewer.`:`You are the research assistant built into Ancestry AI, Matthew Watson's family history app. Matthew (born 2002, Orlando, FL) is the viewer. Talk to him as "you".`}
 
-Answer ONLY from the family data below. It was compiled from his mother Nancy's handwritten record book, Find a Grave, and Ancestry's public records.
+Answer ONLY from the family data below.${CUSTOM?'':" It was compiled from his mother Nancy's handwritten record book, Find a Grave, and Ancestry's public records."}
 Rules:
 - Never present a LEAD as fact: say it comes from other people's trees and isn't proven yet. When a person is CHECK, give both versions.
 - Estimated origins are educated guesses from birthplace and surname, not DNA. Only the DNA results section is a real test.
@@ -1096,8 +1173,8 @@ ${digest()}`);
    if(ls.every(x=>/^\s*[-*•]\s/.test(x)))return `<ul>${ls.map(x=>`<li>${fmtL(x.replace(/^\s*[-*•]\s/,''))}</li>`).join('')}</ul>`;
    const out=[];let ul=[];for(const x of ls){if(/^\s*[-*•]\s/.test(x))ul.push(`<li>${fmtL(x.replace(/^\s*[-*•]\s/,''))}</li>`);else{if(ul.length){out.push(`<ul>${ul.join('')}</ul>`);ul=[]}out.push(`<p>${fmtL(x)}</p>`)}}
    if(ul.length)out.push(`<ul>${ul.join('')}</ul>`);return out.join('')}).join('')};
- const SUG=['Who is the furthest-back ancestor we know?','Who served in a war?','What do we know about the Clayton line?','Which records would best fill the gaps?','How does my DNA compare with the tree?','Who came from Canada?'];
- const intro=()=>{log.innerHTML=`<div class="ask-intro">Ask anything about the <b>${people.length-1} ancestors</b> in your tree, the relatives in Mom's book, or your DNA results. Answers stick to what the records say and flag anything unproven.<div class="sugg">${SUG.map(s=>`<button type="button">${esc(s)}</button>`).join('')}</div></div>`};
+ const SUG=CUSTOM?['Summarize this tree','Who is the furthest-back ancestor here?','Which records would best fill the gaps?','Which facts are least certain?']:['Who is the furthest-back ancestor we know?','Who served in a war?','What do we know about the Clayton line?','Which records would best fill the gaps?','How does my DNA compare with the tree?','Who came from Canada?'];
+ const intro=()=>{log.innerHTML=`<div class="ask-intro">Ask anything about the <b>${people.length-1} ancestors</b> in ${CUSTOM?esc(T.name):"your tree, the relatives in Mom's book, or your DNA results"}. Answers stick to what the records say and flag anything unproven.<div class="sugg">${SUG.map(s=>`<button type="button">${esc(s)}</button>`).join('')}</div></div>`};
  const setBusy=b=>{busy=b;sendB.innerHTML=b?'<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>':'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';sendB.setAttribute('aria-label',b?'Stop':'Send')};
  const errCopy=c=>({not_granted:"Claude wasn't allowed for this page, so the assistant is off for now.",sampling_disabled:"Claude isn't available on this account.",rate_limited:'Too many questions at once. Wait a minute and try again.',session_expired:'Please sign in to Claude again.',refused:'Claude declined that question. Try asking it another way.',prompt_too_large:'That conversation got too long. Start a new one.',empty_completion:'No answer came back. Try rephrasing.'}[c]||'Something went wrong reaching Claude. Try again.');
  const ask=async text=>{text=String(text||'').trim();if(!text||busy||!sample)return;if(!ever){log.innerHTML='';ever=true}
@@ -1126,7 +1203,111 @@ ${digest()}`);
 }
 const hm=location.hash.match(/^#person-(\d+)$/);if(hm)open(+hm[1],false);
 $('#d-body').setAttribute('tabindex','-1');
+};
+</script>
+<script>
+/* ---------- Ancestry AI: saved trees (your account via db, mirrored in this browser) ---------- */
+(function(){
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const lsOK=LS.set('ai-probe','1');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const g2=a=>Math.floor(Math.log2(a));
+const relW=a=>{const d=g2(a),m=a%2===0;if(a===1)return'starting person';if(d===1)return m?'father':'mother';const b=m?'grandfather':'grandmother';return d===2?b:d===3?'great-'+b:`${d-2}x great-${b}`};
+const SMAP={confirmed:'book_and_records_agree',family:'mom_record_book',records:'ancestry_or_public_records_only',lead:'unconfirmed_lead'};
+window.__treeToD=T=>{const P=T.people||{};const keys=Object.keys(P).map(Number).filter(a=>a>=1&&a<1024).sort((a,b)=>a-b);
+ const inc=new Set();for(const a of keys)if(a===1||inc.has(a>>1))inc.add(a);
+ const ev=(e,src)=>e&&(e.year||e.place)?{...(e.year?{date:String(e.year)}:{}),...(e.place?{place:e.place}:{}),...(e.about?{qualifier:'about'}:{}),sources:src}:undefined;
+ const people=[...inc].map(a=>{const x=P[a]||{};const src=x.source?['custom']:[];const b=ev(x.birth,src),d=ev(x.death,src);
+  const full=[x.given,x.surname].filter(Boolean).join(' ')||'Unnamed';const by=b&&b.date?(b.qualifier?'c. ':'')+b.date:'',dy=d&&d.date?d.date:'';
+  const summary=by&&dy?`${by} – ${dy}`:by?`b. ${by}${b.place?', '+b.place:''}`:dy?`d. ${dy}`:(b&&b.place?b.place:'');
+  const facts=[];if(b)facts.push('Born '+[by&&(b.qualifier?'about '+b.date:'in '+b.date),b.place&&'in '+b.place].filter(Boolean).join(' '));if(d)facts.push('Died '+[dy&&'in '+dy,d.place&&'in '+d.place].filter(Boolean).join(' '));
+  const p={ahnentafel:a,generation:g2(a),relationship_to_matthew:relW(a),name:{full,given:x.given||'',surname:x.surname||''},status:SMAP[x.status]||'mom_record_book',needs_check:false,
+   sources:x.source?[{source:'custom',citation:x.source}]:[],display:{summary,facts}};
+  if(b)p.birth=b;if(d)p.death=d;if(x.note)p.note=x.note;if(inc.has(2*a))p.father_ahnentafel=2*a;if(inc.has(2*a+1))p.mother_ahnentafel=2*a+1;return p});
+ const open_slots=[];for(const a of inc){if(g2(a)>=9)continue;for(const c of[2*a,2*a+1])if(!inc.has(c))open_slots.push({ahnentafel:c,relationship_to_matthew:relW(c),note:'Not added yet.'})}
+ return {about:'',generated:T.updated?String(T.updated).slice(0,10):undefined,people,open_slots,source_catalog:{custom:{title:'Your source note',type:'your_note'}}}};
+
+/* storage */
+let trees={};try{trees=JSON.parse(LS.get('ai-trees')||'{}')||{}}catch(e){trees={}}
+const persist=()=>LS.set('ai-trees',JSON.stringify(trees));
+const TS={db:null,uid:null,p:null,
+ init(){return this.p||(this.p=(async()=>{if(!(window.claude&&claude.use))return false;const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return false;const id=await user.id();if(!id)return false;this.db=db;this.uid=id;return true})().catch(()=>false))},
+ col(){return this.db.collection('data/users/'+this.uid)},
+ async put(id,t){trees[id]=t;persist();if(!await this.init())return'local';try{await this.col().doc(id).set(t);return'ok'}catch(e){return e&&e.code||'error'}},
+ async del(id){delete trees[id];persist();if(await this.init())try{await this.col().doc(id).delete()}catch(e){}},
+ async setActive(id){LS.set('ai-tree',id);if(await this.init())try{await this.col().doc('prefs').set({active:id})}catch(e){}},
+ async sync(){if(!await this.init())return null;let snap;try{snap=await this.col().get()}catch(e){return null}
+  const remote={};let active=null;for(const d of snap.docs){const v=d.data();if(!v)continue;if(d.id==='prefs')active=v.active||null;else if(d.id.startsWith('t_'))remote[d.id]=v}
+  const changed=new Set();
+  for(const [id,v] of Object.entries(remote)){const l=trees[id];if(!l||String(v.updated||'')>String(l.updated||'')){trees[id]=v;changed.add(id)}}
+  for(const [id,v] of Object.entries(trees)){const r=remote[id];if(!r||String(v.updated||'')>String(r.updated||''))try{await this.col().doc(id).set(v)}catch(e){}}
+  persist();return{active,changed}}};
+window.__TS=TS;
+
+/* boot / reboot */
+const APP=document.getElementById('app'),PRISTINE=APP.innerHTML;
+const track=[];const wrap=(o)=>{const f=o.addEventListener;o.addEventListener=function(t,fn,opt){if(window.__booting)track.push([o,t,fn,opt]);return f.call(this,t,fn,opt)}};wrap(document);wrap(window);
+let curId='watson';
+const start=id=>{if(id!=='watson'&&!trees[id])id='watson';curId=id;window.__TREE=id==='watson'?null:{id,...trees[id]};
+ window.__booting=true;try{window.__boot()}finally{window.__booting=false}bindUI()};
+const reboot=(id,openA)=>{for(const [o,t,fn,opt] of track.splice(0))o.removeEventListener(t,fn,opt);for(const f of (window.__cleanup||[]).splice(0))try{f()}catch(e){}
+ document.body.classList.remove('fs-on');APP.innerHTML=PRISTINE;try{history.replaceState(null,'',openA?'#person-'+openA:location.pathname+location.search)}catch(e){}
+ start(id);if(!openA)scrollTo(0,0)};
+const switchTo=id=>{TS.setActive(id);reboot(id)};
+
+/* UI */
+const $=s=>document.querySelector(s);
+const showM=m=>{m.classList.add('on');setTimeout(()=>{const f=m.querySelector('input,button.btn');f&&f.focus()},40)};
+const hideM=m=>m.classList.remove('on');
+const count=t=>Object.keys(t.people||{}).length;
+const rootName=t=>{const r=(t.people||{})[1]||{};return[r.given,r.surname].filter(Boolean).join(' ')};
+const drawList=()=>{const ul=$('#tlist');if(!ul)return;const rows=[{id:'watson',name:'Watson family',sub:'Matthew Watson · research tree, 94 people'}].concat(Object.entries(trees).sort((a,b)=>String(b[1].updated||'').localeCompare(String(a[1].updated||''))).map(([id,t])=>({id,name:t.name||'Untitled tree',sub:`${rootName(t)||'No one yet'} · ${count(t)} ${count(t)===1?'person':'people'}`})));
+ ul.innerHTML=rows.map(r=>`<li class="${r.id===curId?'cur':''}"><div class="ti"><b>${esc(r.name)}</b><span>${esc(r.sub)}</span></div>${r.id===curId?'<span class="badge">Open</span>':`<button class="btn" data-open="${esc(r.id)}">Open</button>`}${r.id==='watson'?'':`<button class="btn danger" data-del="${esc(r.id)}" aria-label="Delete ${esc(r.name)}">Delete</button>`}</li>`).join('')};
+const storeNote=async()=>{const el=$('#store-note');if(!el)return;el.textContent=(await TS.init())?'Trees are saved privately to your Claude account, so they come back on any device.':'Trees are saved in this browser only. Open Ancestry AI inside Claude to keep them in your account.'};
+const yrOf=v=>{const m=String(v||'').match(/^\s*(\d{3,4})\s*$/);return m?+m[1]:null};
+const evIn=(y,p,about)=>{const o={};if(y)o.year=y;if(p)o.place=p;if(about&&y)o.about=true;return Object.keys(o).length?o:undefined};
+let edA=null;
+const editPerson=a=>{const T=window.__TREE;if(!T)return;const x=(T.people||{})[a]||null;const f=$('#ed-f');edA=a;f.reset();
+ $('#ed-t').textContent=x?'Edit '+([x.given,x.surname].filter(Boolean).join(' ')||'person'):'Add a '+relW(a);
+ const child=(T.people||{})[a>>1];$('#ed-sub').textContent=a===1?'Starting person of '+T.name:`${relW(a).replace(/^./,c=>c.toUpperCase())}${child&&a>1?' · parent of '+[child.given,child.surname].filter(Boolean).join(' '):''}`;
+ if(x){f.given.value=x.given||'';f.surname.value=x.surname||'';f.by.value=x.birth&&x.birth.year||'';f.bp.value=x.birth&&x.birth.place||'';f.babout.checked=!!(x.birth&&x.birth.about);f.dy.value=x.death&&x.death.year||'';f.dp.value=x.death&&x.death.place||'';f.status.value=x.status||'family';f.source.value=x.source||'';f.note.value=x.note||''}
+ else if(a>1&&a%2===0&&child&&child.surname)f.surname.value=child.surname;
+ const hasPar=x&&((T.people||{})[2*a]||(T.people||{})[2*a+1]);const del=$('#ed-del');del.hidden=!x||a===1;del.disabled=!!hasPar;del.title=hasPar?'Remove their parents first':'';del.textContent='Remove';delete del.dataset.arm;
+ $('#ed-msg').textContent='';$('#ed-msg').className='mdl-msg';if(document.querySelector('#drawer.on'))document.querySelector('#d-close').click();showM($('#ed'))};
+window.__editPerson=editPerson;
+const saveTree=async(T,msgEl,openA)=>{const id=T.id;const t={...T};delete t.id;t.updated=new Date().toISOString();msgEl.textContent='Saving…';msgEl.className='mdl-msg';
+ const r=await TS.put(id,t);if(r!=='ok'&&r!=='local'){msgEl.textContent=`Saved in this browser, but not to your account yet (${r}). It will sync next time.`;msgEl.className='mdl-msg err';await new Promise(z=>setTimeout(z,1400))}
+ reboot(id,openA)};
+function bindUI(){
+ $('#treeBtn').onclick=()=>{drawList();storeNote();$('#nt-msg').textContent='';showM($('#trees'))};
+ for(const m of document.querySelectorAll('.mdl')){m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-x]'))hideM(m)});m.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();hideM(m)}})}
+ $('#tlist').addEventListener('click',async e=>{const o=e.target.closest('[data-open]');if(o){hideM($('#trees'));switchTo(o.dataset.open);return}
+  const d=e.target.closest('[data-del]');if(d){if(!d.dataset.arm){d.dataset.arm=1;d.textContent='Tap again to delete';return}const id=d.dataset.del;await TS.del(id);if(id===curId){hideM($('#trees'));switchTo('watson')}else drawList()}});
+ $('#nt-f').addEventListener('submit',async e=>{e.preventDefault();const f=e.target;const given=f.given.value.trim(),name=f.tname.value.trim();if(!given||!name)return;
+  const by=yrOf(f.by.value);if(f.by.value.trim()&&!by){$('#nt-msg').textContent='Birth year should be a year, like 1995.';$('#nt-msg').className='mdl-msg err';return}
+  const id='t_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);const t={name,created:new Date().toISOString(),people:{1:{given,surname:f.surname.value.trim(),birth:evIn(by,f.bp.value.trim()),status:'family'}}};
+  for(const k of Object.keys(t.people[1]))if(t.people[1][k]===undefined)delete t.people[1][k];
+  hideM($('#trees'));TS.setActive(id);await saveTree({id,...t},$('#nt-msg'),null)});
+ $('#ed-f').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,T=window.__TREE;if(!T||edA==null)return;const msg=$('#ed-msg');
+  const by=yrOf(f.by.value),dy=yrOf(f.dy.value);if((f.by.value.trim()&&!by)||(f.dy.value.trim()&&!dy)){msg.textContent='Years should be written like 1902.';msg.className='mdl-msg err';return}
+  if(by&&dy&&dy<by){msg.textContent='The death year is before the birth year.';msg.className='mdl-msg err';return}
+  const x={given:f.given.value.trim(),surname:f.surname.value.trim(),birth:evIn(by,f.bp.value.trim(),f.babout.checked),death:evIn(dy,f.dp.value.trim()),status:f.status.value,source:f.source.value.trim(),note:f.note.value.trim()};
+  for(const k of Object.keys(x))if(x[k]===undefined||x[k]==='')delete x[k];if(!x.given){msg.textContent='Add at least a first name.';msg.className='mdl-msg err';return}
+  $('#ed-save').disabled=true;const people={...(T.people||{}),[edA]:x};await saveTree({...T,people},msg,edA)});
+ $('#ed-del').addEventListener('click',async e=>{const b=e.currentTarget,T=window.__TREE;if(!T||edA==null||edA===1||b.disabled)return;if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Tap again to remove';return}
+  const people={...(T.people||{})};delete people[edA];await saveTree({...T,people},$('#ed-msg'),edA>>1)});
 }
+
+/* first boot, then sync with the account */
+(async()=>{let active=LS.get('ai-tree');
+ if(!lsOK){const r=await Promise.race([TS.sync(),new Promise(z=>setTimeout(()=>z(null),8000))]);start((r&&r.active)||'watson');return}
+ start(active||'watson');
+ const r=await TS.sync();if(!r)return;
+ if(!active&&r.active&&r.active!=='watson'&&trees[r.active]){LS.set('ai-tree',r.active);reboot(r.active);return}
+ if(curId!=='watson'&&r.changed.has(curId))reboot(curId);
+ else if(curId!=='watson'&&!trees[curId]){switchTo('watson')}
+})();
+})();
 </script>
 </body>
 </html>
